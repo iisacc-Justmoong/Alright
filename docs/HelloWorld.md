@@ -18,10 +18,8 @@ Finder Sync 확장, 파일 생성·복사·이동, 권한 등록, 설정 저장,
 
 `ctest --test-dir build --output-on-failure`를 실행한다.
 
-| 테스트 | 검증 내용 |
-| --- | --- |
-| `Alright.AppLifecycle` | 실제 AppKit 창 생성, Hello World 라벨, 닫기·재열기, 창 객체·위치·크기 보존, 표준 종료 메뉴 |
-| `Alright.Bundle` | build 전체에 앱 한 개, Info.plist, 실행 파일, 시스템 라이브러리만 참조, 서명 유효성 |
+- 테스트: `Alright.AppLifecycle`; 검증 내용: 실제 AppKit 창 생성, Hello World 라벨, 닫기·재열기, 창 객체·위치·크기 보존, 표준 종료 메뉴
+- 테스트: `Alright.Bundle`; 검증 내용: build 전체에 앱 한 개, Info.plist, 실행 파일, 시스템 라이브러리만 참조, 서명 유효성
 
 AppLifecycle 테스트는 로그인한 macOS GUI 세션에서 실행하며 테스트 중 창이 잠시 표시된다. 실제 앱의 Launch Services 실행과 키보드 종료는 별도 수동 검증 대상이다.
 

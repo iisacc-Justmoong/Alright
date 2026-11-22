@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "298456079c386ebf7531e4a7f9be4461ca5b7f643dffc52c08e6d695b83e7fed",
-    "bytes": 7930,
-    "line_count": 71,
+    "sha256": "706d373922b860eeb434fec1ee522d19a48a4f22c7900d638ac9e4170fda01bb",
+    "bytes": 8057,
+    "line_count": 69,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -268,75 +268,79 @@
     },
     {
       "id": "b000031",
-      "kind": "table",
       "start_line": 41,
-      "end_line": 50,
-      "raw": "|Document|Content|\n| --- | --- |\n|[Product and Technology Blueprint](docs/BLUEPRINT.md)|User, feature scope, right-click structure, native architecture, SDK utilization, monetization|\n|[Execution and Verification Plan](docs/DELIVERY.md)|Technical proof, implementation order, acceptance criteria, failure handling, release gate|\n|[Finder New Text Implementation](docs/FinderNewText.md)|Permission and extension structure, testing, actual Finder execution evidence|\n|[Various Document Creation](docs/DocumentCreation.md)|Alright submenu, 16 format, screen size, Finder name edit|\n|[Create Office document](docs/OfficeDocuments.md)|DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification|\n|[Hello World implementation](docs/HelloWorld.md)|Past verification record of initial host app implementation|\n|[Single app build](docs/SingleAppBuild.md)|Output path, rebuild/sign rules|\n|[App Store distribution](docs/AppStoreDistribution.md)|Sandboxed Finder workflow, distribution signing, installer package and verification|\n",
-      "columns": [
-        "Document",
-        "Content"
-      ],
-      "rows": [
-        [
-          "[Product and Technology Blueprint](docs/BLUEPRINT.md)",
-          "User, feature scope, right-click structure, native architecture, SDK utilization, monetization"
-        ],
-        [
-          "[Execution and Verification Plan](docs/DELIVERY.md)",
-          "Technical proof, implementation order, acceptance criteria, failure handling, release gate"
-        ],
-        [
-          "[Finder New Text Implementation](docs/FinderNewText.md)",
-          "Permission and extension structure, testing, actual Finder execution evidence"
-        ],
-        [
-          "[Various Document Creation](docs/DocumentCreation.md)",
-          "Alright submenu, 16 format, screen size, Finder name edit"
-        ],
-        [
-          "[Create Office document](docs/OfficeDocuments.md)",
-          "DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification"
-        ],
-        [
-          "[Hello World implementation](docs/HelloWorld.md)",
-          "Past verification record of initial host app implementation"
-        ],
-        [
-          "[Single app build](docs/SingleAppBuild.md)",
-          "Output path, rebuild/sign rules"
-        ],
-        [
-          "[App Store distribution](docs/AppStoreDistribution.md)",
-          "Sandboxed Finder workflow, distribution signing, installer package and verification"
-        ]
+      "end_line": 48,
+      "raw": "- Document: [Product and Technology Blueprint](docs/BLUEPRINT.md); Content: User, feature scope, right-click structure, native architecture, SDK utilization, monetization\n- Document: [Execution and Verification Plan](docs/DELIVERY.md); Content: Technical proof, implementation order, acceptance criteria, failure handling, release gate\n- Document: [Finder New Text Implementation](docs/FinderNewText.md); Content: Permission and extension structure, testing, actual Finder execution evidence\n- Document: [Various Document Creation](docs/DocumentCreation.md); Content: Alright submenu, 16 format, screen size, Finder name edit\n- Document: [Create Office document](docs/OfficeDocuments.md); Content: DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification\n- Document: [Hello World implementation](docs/HelloWorld.md); Content: Past verification record of initial host app implementation\n- Document: [Single app build](docs/SingleAppBuild.md); Content: Output path, rebuild/sign rules\n- Document: [App Store distribution](docs/AppStoreDistribution.md); Content: Sandboxed Finder workflow, distribution signing, installer package and verification\n",
+      "kind": "list",
+      "items": [
+        {
+          "marker": "-",
+          "text": "Document: [Product and Technology Blueprint](docs/BLUEPRINT.md); Content: User, feature scope, right-click structure, native architecture, SDK utilization, monetization",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Execution and Verification Plan](docs/DELIVERY.md); Content: Technical proof, implementation order, acceptance criteria, failure handling, release gate",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Finder New Text Implementation](docs/FinderNewText.md); Content: Permission and extension structure, testing, actual Finder execution evidence",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Various Document Creation](docs/DocumentCreation.md); Content: Alright submenu, 16 format, screen size, Finder name edit",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Create Office document](docs/OfficeDocuments.md); Content: DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Hello World implementation](docs/HelloWorld.md); Content: Past verification record of initial host app implementation",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Single app build](docs/SingleAppBuild.md); Content: Output path, rebuild/sign rules",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [App Store distribution](docs/AppStoreDistribution.md); Content: Sandboxed Finder workflow, distribution signing, installer package and verification",
+          "checked": null
+        }
       ]
     },
     {
       "id": "b000032",
+      "kind": "blank",
+      "start_line": 49,
+      "end_line": 49,
+      "raw": "\n"
+    },
+    {
+      "id": "b000033",
+      "kind": "html",
+      "start_line": 50,
+      "end_line": 50,
+      "raw": "<a id=\"핵심-결정\"></a>\n"
+    },
+    {
+      "id": "b000034",
       "kind": "blank",
       "start_line": 51,
       "end_line": 51,
       "raw": "\n"
     },
     {
-      "id": "b000033",
-      "kind": "html",
-      "start_line": 52,
-      "end_line": 52,
-      "raw": "<a id=\"핵심-결정\"></a>\n"
-    },
-    {
-      "id": "b000034",
-      "kind": "blank",
-      "start_line": 53,
-      "end_line": 53,
-      "raw": "\n"
-    },
-    {
       "id": "b000035",
       "kind": "heading",
-      "start_line": 54,
-      "end_line": 54,
+      "start_line": 52,
+      "end_line": 52,
       "raw": "## Core decision\n",
       "level": 2,
       "title": "Core decision"
@@ -344,15 +348,15 @@
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 55,
-      "end_line": 55,
+      "start_line": 53,
+      "end_line": 53,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "list",
-      "start_line": 56,
-      "end_line": 60,
+      "start_line": 54,
+      "end_line": 58,
       "raw": "- The product is a macOS -specific Finder extension. It focuses on file creation, path copy, and destination copy/move.\n- First validate Finder Sync's suitability, exposure scope, and permission transfer. It does not guarantee behavior in all folders.\n- File creation, permission storage, AppKit   UI , and implement the Finder Sync extension as Swift   6 . No Qt dependencies are introduced.\n- Basic file operations work without accounts and servers. Paid features and pricing are business hypotheses to validate.\n- Create documents in the registered folder. 0.5.0 ends with Finder name editing. PSD · AI format is verified with Photoshop ·Illustrator. Path copy, file copy, and move are subsequent scopes.\n",
       "items": [
         {
@@ -385,36 +389,36 @@
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 61,
-      "end_line": 61,
+      "start_line": 59,
+      "end_line": 59,
       "raw": "\n"
     },
     {
       "id": "b000039",
       "kind": "paragraph",
-      "start_line": 62,
-      "end_line": 62,
+      "start_line": 60,
+      "end_line": 60,
       "raw": "Blueprint creation date: 2026-09-20. Swift transition date: 2026-09-25. Facts verified in technical documentation, product design hypotheses, and unverified items are distinguished in each document.\n"
     },
     {
       "id": "b000040",
       "kind": "blank",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 61,
+      "end_line": 61,
       "raw": "\n"
     },
     {
       "id": "b000041",
       "kind": "html",
-      "start_line": 64,
-      "end_line": 64,
+      "start_line": 62,
+      "end_line": 62,
       "raw": "<!-- workspace-docs:readme:start -->\n"
     },
     {
       "id": "b000042",
       "kind": "heading",
-      "start_line": 65,
-      "end_line": 65,
+      "start_line": 63,
+      "end_line": 63,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
@@ -422,15 +426,15 @@
     {
       "id": "b000043",
       "kind": "blank",
-      "start_line": 66,
-      "end_line": 66,
+      "start_line": 64,
+      "end_line": 64,
       "raw": "\n"
     },
     {
       "id": "b000044",
       "kind": "list",
-      "start_line": 67,
-      "end_line": 70,
+      "start_line": 65,
+      "end_line": 68,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -458,8 +462,8 @@
     {
       "id": "b000045",
       "kind": "html",
-      "start_line": 71,
-      "end_line": 71,
+      "start_line": 69,
+      "end_line": 69,
       "raw": "<!-- workspace-docs:readme:end -->\n"
     }
   ],
@@ -486,7 +490,7 @@
       "level": 2,
       "title": "Core decision",
       "anchor": "core-decision",
-      "start_line": 54
+      "start_line": 52
     },
     {
       "block_id": "b000042",
@@ -494,7 +498,7 @@
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 65
+      "start_line": 63
     }
   ],
   "indexes": {
@@ -562,122 +566,80 @@
         "label": "Product and Technology Blueprint",
         "target": "docs/BLUEPRINT.md",
         "kind": "relative",
-        "line": 43
+        "line": 41
       },
       {
         "block_id": "b000031",
         "label": "Execution and Verification Plan",
         "target": "docs/DELIVERY.md",
         "kind": "relative",
-        "line": 44
+        "line": 42
       },
       {
         "block_id": "b000031",
         "label": "Finder New Text Implementation",
         "target": "docs/FinderNewText.md",
         "kind": "relative",
-        "line": 45
+        "line": 43
       },
       {
         "block_id": "b000031",
         "label": "Various Document Creation",
         "target": "docs/DocumentCreation.md",
         "kind": "relative",
-        "line": 46
+        "line": 44
       },
       {
         "block_id": "b000031",
         "label": "Create Office document",
         "target": "docs/OfficeDocuments.md",
         "kind": "relative",
-        "line": 47
+        "line": 45
       },
       {
         "block_id": "b000031",
         "label": "Hello World implementation",
         "target": "docs/HelloWorld.md",
         "kind": "relative",
-        "line": 48
+        "line": 46
       },
       {
         "block_id": "b000031",
         "label": "Single app build",
         "target": "docs/SingleAppBuild.md",
         "kind": "relative",
-        "line": 49
+        "line": 47
       },
       {
         "block_id": "b000031",
         "label": "App Store distribution",
         "target": "docs/AppStoreDistribution.md",
         "kind": "relative",
-        "line": 50
+        "line": 48
       },
       {
         "block_id": "b000044",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 68
+        "line": 66
       },
       {
         "block_id": "b000044",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 69
+        "line": 67
       },
       {
         "block_id": "b000044",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 70
+        "line": 68
       }
     ],
-    "tables": [
-      {
-        "block_id": "b000031",
-        "columns": [
-          "Document",
-          "Content"
-        ],
-        "rows": [
-          [
-            "[Product and Technology Blueprint](docs/BLUEPRINT.md)",
-            "User, feature scope, right-click structure, native architecture, SDK utilization, monetization"
-          ],
-          [
-            "[Execution and Verification Plan](docs/DELIVERY.md)",
-            "Technical proof, implementation order, acceptance criteria, failure handling, release gate"
-          ],
-          [
-            "[Finder New Text Implementation](docs/FinderNewText.md)",
-            "Permission and extension structure, testing, actual Finder execution evidence"
-          ],
-          [
-            "[Various Document Creation](docs/DocumentCreation.md)",
-            "Alright submenu, 16 format, screen size, Finder name edit"
-          ],
-          [
-            "[Create Office document](docs/OfficeDocuments.md)",
-            "DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification"
-          ],
-          [
-            "[Hello World implementation](docs/HelloWorld.md)",
-            "Past verification record of initial host app implementation"
-          ],
-          [
-            "[Single app build](docs/SingleAppBuild.md)",
-            "Output path, rebuild/sign rules"
-          ],
-          [
-            "[App Store distribution](docs/AppStoreDistribution.md)",
-            "Sandboxed Finder workflow, distribution signing, installer package and verification"
-          ]
-        ]
-      }
-    ]
+    "tables": []
   },
   "provenance": {
     "generator": "workspace-docs",

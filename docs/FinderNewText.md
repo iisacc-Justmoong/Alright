@@ -20,11 +20,9 @@
 
 ## 권한과 프로세스
 
-| 대상 | 권한·책임 |
-| --- | --- |
-| Alright 호스트 | App Sandbox, 사용자 선택 폴더 read-write, app-scoped security bookmark, App Group. 파일 생성과 기본 편집기 호출 |
-| Finder Sync 확장 | App Sandbox와 동일 App Group. 감시 폴더의 메뉴를 제공하고 생성 요청 전달. 임의 사용자 파일 읽기·쓰기 권한 없음 |
-| 공유 컨테이너 | `5U49ST9XZH.com.iisacc.Alright`. 등록 경로·호스트용 북마크와 일회성 요청 저장. 이 컨테이너 자체가 사용자 폴더 접근 권한을 부여하지 않음 |
+- 대상: Alright 호스트; 권한·책임: App Sandbox, 사용자 선택 폴더 read-write, app-scoped security bookmark, App Group. 파일 생성과 기본 편집기 호출
+- 대상: Finder Sync 확장; 권한·책임: App Sandbox와 동일 App Group. 감시 폴더의 메뉴를 제공하고 생성 요청 전달. 임의 사용자 파일 읽기·쓰기 권한 없음
+- 대상: 공유 컨테이너; 권한·책임: `5U49ST9XZH.com.iisacc.Alright`. 등록 경로·호스트용 북마크와 일회성 요청 저장. 이 컨테이너 자체가 사용자 폴더 접근 권한을 부여하지 않음
 
 앱의 `Add Folder…`는 macOS 표준 폴더 선택창으로 권한을 받고 보안 범위 북마크를 저장한다. 실행 시 해당 북마크를 해석하여 접근을 시작하고 사용 후 해제한다. 폴더 경로·inode·device를 재검증하며 이동·교체·만료가 확인되면 다시 등록하도록 안내한다. `Remove`는 등록을 없애고 확장의 감시 범위를 갱신한다. 별도 관리자 권한, 전체 디스크 접근, Apple Events, 손쉬운 사용 접근 권한은 요구하지 않는다.
 
@@ -55,13 +53,11 @@ README의 CMake 빌드 후 `cmake --build build --target AlrightRegisterExtensio
 
 최종 실행 결과는 **5개 중 5개 통과**이다. `AlrightRegisterExtension` 타깃의 빌드·서명·등록도 성공했으며 이후 실제 Finder 동작을 다시 확인했다.
 
-| 테스트 | 확인 내용 |
-| --- | --- |
-| AppLifecycle | 설정 창, 닫기·재열기, 위치·크기 보존, 표준 종료 메뉴, SF Symbols 로드 |
-| NewText | 0바이트 TXT, 기존 내용 보존, 이름 충돌, 특수 문자, 경로 이탈·심볼릭 링크 거부, 동시 16건 생성 |
-|요청| 이전 저장 형식 호환, 등록 경로 경계, 가장 구체적인 폴더 선택, 일회성 요청, 중복·위조 URL·만료·철회된 등록 거부 |
-| FinderMenu | 빈 공간 문맥, 등록 밖·불명확한 대상 거부, Finder 메뉴 재구성 이후 tag로 원래 위치 유지, 중복 클릭 거부 |
-|Bundle| 앱 하나, ICNS 해상도, 확장 메타데이터, 시스템 런타임만 참조, 양쪽 서명·Sandbox·동일 App Group, Swift 심볼·macOS 최소 버전 |
+- 테스트: AppLifecycle; 확인 내용: 설정 창, 닫기·재열기, 위치·크기 보존, 표준 종료 메뉴, SF Symbols 로드
+- 테스트: NewText; 확인 내용: 0바이트 TXT, 기존 내용 보존, 이름 충돌, 특수 문자, 경로 이탈·심볼릭 링크 거부, 동시 16건 생성
+- 테스트: 요청; 확인 내용: 이전 저장 형식 호환, 등록 경로 경계, 가장 구체적인 폴더 선택, 일회성 요청, 중복·위조 URL·만료·철회된 등록 거부
+- 테스트: FinderMenu; 확인 내용: 빈 공간 문맥, 등록 밖·불명확한 대상 거부, Finder 메뉴 재구성 이후 tag로 원래 위치 유지, 중복 클릭 거부
+- 테스트: Bundle; 확인 내용: 앱 하나, ICNS 해상도, 확장 메타데이터, 시스템 런타임만 참조, 양쪽 서명·Sandbox·동일 App Group, Swift 심볼·macOS 최소 버전
 
 아래는 Swift 전환 이전 실제 검증 기록이며 당시 폴더는 `build/fixtures/finder-new-text/`이다.
 

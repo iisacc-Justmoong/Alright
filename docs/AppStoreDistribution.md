@@ -71,16 +71,14 @@ No suitable application records were found
 
 App Store Connect에서 `Alright` 단독 이름은 이미 사용 중이라는 이유로 거부되었다. 2026-10-09 생성 당시 스토어 이름은 `Alright - New File in Finder`였으며, [앱 정보 페이지](https://appstoreconnect.apple.com/apps/6820835356/distribution/info)에서 당시 확인한 값은 다음과 같다. 이 이름은 2026-10-20 심사에서 5.2.5로 반려되어, 2026-10-21 `Alright - New File`로 변경하였다.
 
-| 항목 | 생성 완료 값 |
-| --- | --- |
-| 플랫폼 | macOS |
-| 스토어 앱 이름 | Alright - New File in Finder |
-| 기본 언어 | English (U.S.) |
-| Bundle ID | `com.iisacc.Alright` |
-| 내부 SKU | `alright-macos` |
-| Apple ID | `6820835356` |
-| 서명 팀 | `5U49ST9XZH` |
-| 앱 접근 설정 | Limited Access; 소유자의 기존 Admin 접근 유지 |
+- 항목: 플랫폼; 생성 완료 값: macOS
+- 항목: 스토어 앱 이름; 생성 완료 값: Alright - New File in Finder
+- 항목: 기본 언어; 생성 완료 값: English (U.S.)
+- 항목: Bundle ID; 생성 완료 값: `com.iisacc.Alright`
+- 항목: 내부 SKU; 생성 완료 값: `alright-macos`
+- 항목: Apple ID; 생성 완료 값: `6820835356`
+- 항목: 서명 팀; 생성 완료 값: `5U49ST9XZH`
+- 항목: 앱 접근 설정; 생성 완료 값: Limited Access; 소유자의 기존 Admin 접근 유지
 
 당시 기존 `dist/Alright-0.6.1-7-macOS-AppStore.pkg`를 Transporter에 다시 추가한 결과, Transporter가 앱을 `0.6.1 (7)` / Apple ID `6820835356`으로 인식하였다. 당시 pkg의 SHA-256은 `28876cb092b4a399693a947b0adfaad3b9352c8205111ba4831d29999963dcfc`이며, Identifier와 앱 레코드 생성 과정에서 pkg를 재빌드하거나 재서명하지 않았다. 따라서 최초의 `No suitable application records were found` 오류는 해소되었다.
 
@@ -124,14 +122,12 @@ Payload 검사는 gzip 및 odc CPIO를 메모리에서 읽고 AppleDouble의 ATT
 
 새 빌드와 CTest `8/8`을 통과했으며 PackagingUnit은 `57/57`을 통과하였다. 새 `dist/Alright-0.6.1-8-macOS-AppStore.pkg`의 SHA-256은 `597b8f38f86e8f1d22cd272d04d188008ee54355d1fcd4e6bdcb08173c96b9ce`이며 크기는 1,298,801바이트이다. 생성·로컬 검증 시각은 `2026-10-09T15:34:05.468066+09:00`이며, manifest의 `verified_at_utc`는 같은 시각을 UTC로 기록한다. 앱·확장 코드 서명, pkg 서명과 신뢰 가능한 타임스탬프 검증을 통과하였다. 이 파일의 manifest에서 확인한 quarantine 검증은 다음과 같다.
 
-| 검증 필드 | 결과 |
-| --- | --- |
-| `quarantine_sanitization.removed_count` | 2 |
-| `quarantine_sanitization.inspected_count` | 30 |
-| `quarantine_sanitization.verified_absent` | `true` |
-| `payload_quarantine_validation.payload_entries` | 61 |
-| `payload_quarantine_validation.appledouble_count` | 30 |
-| `payload_quarantine_validation.quarantine_absent` | `true` |
+- 검증 필드: `quarantine_sanitization.removed_count`; 결과: 2
+- 검증 필드: `quarantine_sanitization.inspected_count`; 결과: 30
+- 검증 필드: `quarantine_sanitization.verified_absent`; 결과: `true`
+- 검증 필드: `payload_quarantine_validation.payload_entries`; 결과: 61
+- 검증 필드: `payload_quarantine_validation.appledouble_count`; 결과: 30
+- 검증 필드: `payload_quarantine_validation.quarantine_absent`; 결과: `true`
 
 새 해시 파일의 완료 범위는 **로컬 빌드·테스트·서명 pkg 생성과 canonical 앱·pkg payload의 quarantine 부재 검증**이다. 2026-10-09 당시 새 pkg는 Transporter에 추가하지 않았으며 온라인 Verify·Deliver·전송·Apple 서버 처리, TestFlight 처리·배포 승인, 테스트 설치·실행 및 App Review·출시를 수행하지 않았다. 당시 manifest의 `app_store_connect_validation`, `app_store_connect_upload`, `installation_test`는 모두 `not_performed`이었다. `dist/`에는 현재 pkg·manifest JSON·체크섬 세 파일만 두며, 과거 온라인 성공 증거를 현재 파일 옆에 표시하지 않는다.
 

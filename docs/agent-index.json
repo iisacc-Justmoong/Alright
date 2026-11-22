@@ -21,35 +21,35 @@
       "document_id": "urn:iisacc:document:651fa3127ab6acc465e443ae51aa0753c6e43b8c96cd196ba94aa4747fc27859",
       "source": "README.md",
       "agent_json": "docs/entrypoints/README.agent.json",
-      "source_sha256": "298456079c386ebf7531e4a7f9be4461ca5b7f643dffc52c08e6d695b83e7fed",
+      "source_sha256": "706d373922b860eeb434fec1ee522d19a48a4f22c7900d638ac9e4170fda01bb",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:58cb94c5448a336c19d3cdef6e05ddb19d2f47fcad6527105696c07fe040a6d4",
       "source": "docs/AppStoreDistribution.md",
       "agent_json": "docs/AppStoreDistribution.agent.json",
-      "source_sha256": "ffed1114ff39eb136ab9e3ab2c3438f06564e7ed5c7c99c0d141b388ddd9388f",
+      "source_sha256": "0ddd78e101a657420e5a86a101cb8826d933644563ea27c1981acc0faa4b5bb1",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:b57cb371349c47354c3ec209ff83f0479134033ded7905f4c9f4b1ea9c890d0d",
       "source": "docs/BLUEPRINT.md",
       "agent_json": "docs/BLUEPRINT.agent.json",
-      "source_sha256": "ca76b2fa44a7576e1b213277be49162aece45f4034212783015c34a52cfd32e6",
+      "source_sha256": "01274c8fa007bc7ce79e767a4f31a623b75d8a28f1e00fbfdd48e92b82b7a651",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:14ae862a138b93a64bbb588de3ff9dc88f5ab46ea8c86445fd683502b230e789",
       "source": "docs/DELIVERY.md",
       "agent_json": "docs/DELIVERY.agent.json",
-      "source_sha256": "4c85817641b15e65abb374a9e7b6e43c1374e7a28447123f35ea464fa64e5b41",
+      "source_sha256": "c0d3c5e0288a3a212ec044422455367e832b155e08daf7ebe7a809d1a26a6792",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:ebb36938970ec87c5ca0473abd8282512d955012770f04c3a4eb10eab35f50d6",
       "source": "docs/DocumentCreation.md",
       "agent_json": "docs/DocumentCreation.agent.json",
-      "source_sha256": "1d50404afd8b8be39a7ee8ab7e44f8f7c65394655a8ecfed061bcb6b38442b6c",
+      "source_sha256": "5ecf76da528539cc1611952759d84756754be9bbf91ad054974093f86755a65c",
       "role": "guide"
     },
     {
@@ -63,28 +63,28 @@
       "document_id": "urn:iisacc:document:5e52ccfc2ab5019c726f3b7f62e540d42598aff9a7cd231f3cb693c2115c9274",
       "source": "docs/FinderNewText.md",
       "agent_json": "docs/FinderNewText.agent.json",
-      "source_sha256": "86defa356668d2393ece80cee0b53cd676de9b59b0bf3507fa373e76b5942d8a",
+      "source_sha256": "332f056514b272d3e2e4f689cbd0263f9171dbad602e7647159c9d6bb6862d68",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:ad9b500f7b8144c88e4bb44f0578e685a1fb5326e42fa653a9d38f7a179d30b4",
       "source": "docs/HelloWorld.md",
       "agent_json": "docs/HelloWorld.agent.json",
-      "source_sha256": "6c5d727abe950035a0ddc1ff54407b2bc1afd76f463e70a36f686eb836c6f886",
+      "source_sha256": "1466cc687ec0a062327860d2eb006b91545e6ebd987c8234bb7a97b6435aaecb",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:bd77ea04c7addcf10a0cdebed475338de997dcdf1f82442bc5f865ecccb1a7ca",
       "source": "docs/OfficeDocuments.md",
       "agent_json": "docs/OfficeDocuments.agent.json",
-      "source_sha256": "3af09aa4499853d8a1e841a6e5c8313aa4cc50e20613c519139a6e468cc52d66",
+      "source_sha256": "956aaa2a1d0de31e9c19ad2f613ece51511e90c650da3941061278954eee2f1e",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:ebe5eee85dbbf41c203052bce0a71a3f965c75079c5645fa6ffd04eada981029",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "11e000862e0421334bdc1f36696b828e57dacbb53a5ee9fa8025316a7e201af8",
+      "source_sha256": "1fc94623fce9781ee03f5fbac82442ab9421562891df33751f7c062bc97ac9a2",
       "role": "overview"
     },
     {

@@ -4,24 +4,22 @@
 
 **우클릭 → Alright → 파일 생성 → Finder에서 제목 입력.format**으로 끝난다. 생성 후 기본 앱이나 Adobe 앱을 실행하지 않는다. Finder가 파일명 본문을 선택하고 확장자를 유지한 채 이름 편집 상태가 된다. Return으로 이름을 확정한다. 같은 이름이 존재하면 초기 파일명에 ` 2`, ` 3`을 붙이며 기존 파일을 덮어쓰지 않는다.
 
-| 메뉴 | 형식 | 초기 문서 |
-| --- | --- | --- |
-|새 텍스트| `.txt` | 0바이트 |
-|새로운 마크다운| `.md` | 0바이트 |
-|새 서식 있는 텍스트| `.rtf` | 빈 서식 문서 |
-|신규 PDF| `.pdf` | A4 세로 빈 페이지 1개 |
-|새 Word 문서| `.docx` | A4 세로 빈 본문 |
-|새 Excel 통합 문서| `.xlsx` | 빈 Sheet1, A1 선택 |
-|신규 PowerPoint 프레젠테이션| `.pptx` | 16:9 빈 슬라이드 1개 |
-|신규 OpenDocument 텍스트| `.odt` | A4 세로 빈 본문 |
-|신규 OpenDocument 스프레드시트| `.ods` | 빈 Sheet1 |
-|신규 OpenDocument 프레젠테이션| `.odp` | 16:9 빈 슬라이드 1개 |
-|신규 JSON| `.json` | 빈 객체 `{}`와 개행 |
-|신규 CSV| `.csv` | 빈 CSV, 0바이트 |
-|신규 HTML| `.html` | UTF-8·뷰포트 메타데이터와 빈 body |
-|신규 SVG| `.svg` | 1920×1080 빈 SVG 캔버스 |
-|New Photoshop Document| `.psd` | 우클릭한 화면 크기, RGB 8비트, 72ppi, 투명 Layer 1 |
-|New Illustrator Document| `.ai` | 우클릭한 화면 크기, RGB, 아트보드 1개, 빈 Layer 1 |
+- 메뉴: 새 텍스트; 형식: `.txt`; 초기 문서: 0바이트
+- 메뉴: 새로운 마크다운; 형식: `.md`; 초기 문서: 0바이트
+- 메뉴: 새 서식 있는 텍스트; 형식: `.rtf`; 초기 문서: 빈 서식 문서
+- 메뉴: 신규 PDF; 형식: `.pdf`; 초기 문서: A4 세로 빈 페이지 1개
+- 메뉴: 새 Word 문서; 형식: `.docx`; 초기 문서: A4 세로 빈 본문
+- 메뉴: 새 Excel 통합 문서; 형식: `.xlsx`; 초기 문서: 빈 Sheet1, A1 선택
+- 메뉴: 신규 PowerPoint 프레젠테이션; 형식: `.pptx`; 초기 문서: 16:9 빈 슬라이드 1개
+- 메뉴: 신규 OpenDocument 텍스트; 형식: `.odt`; 초기 문서: A4 세로 빈 본문
+- 메뉴: 신규 OpenDocument 스프레드시트; 형식: `.ods`; 초기 문서: 빈 Sheet1
+- 메뉴: 신규 OpenDocument 프레젠테이션; 형식: `.odp`; 초기 문서: 16:9 빈 슬라이드 1개
+- 메뉴: 신규 JSON; 형식: `.json`; 초기 문서: 빈 객체 `{}`와 개행
+- 메뉴: 신규 CSV; 형식: `.csv`; 초기 문서: 빈 CSV, 0바이트
+- 메뉴: 신규 HTML; 형식: `.html`; 초기 문서: UTF-8·뷰포트 메타데이터와 빈 body
+- 메뉴: 신규 SVG; 형식: `.svg`; 초기 문서: 1920×1080 빈 SVG 캔버스
+- 메뉴: New Photoshop Document; 형식: `.psd`; 초기 문서: 우클릭한 화면 크기, RGB 8비트, 72ppi, 투명 Layer 1
+- 메뉴: New Illustrator Document; 형식: `.ai`; 초기 문서: 우클릭한 화면 크기, RGB, 아트보드 1개, 빈 Layer 1
 
 ## 메뉴 아이콘
 

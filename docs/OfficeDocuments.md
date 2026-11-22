@@ -2,14 +2,12 @@
 
 0.6.0에서 6종을 추가했다. 생성 후 앱을 실행하지 않고 Finder 이름 편집으로 끝나는 기존 흐름을 공유한다. 파일 생성에는 Office 계정·설치·네트워크가 필요하지 않다.
 
-| 형식 | 초기 내용 | 구조 |
-| --- | --- | --- |
-| DOCX | 빈 문단, A4 세로, 2.54cm 여백 | WordprocessingML 문서·스타일 |
-| XLSX | Sheet1 1개, 데이터 없음, A1 선택 | SpreadsheetML 통합 문서·워크시트·기본 스타일 |
-| PPTX | 16:9 빈 슬라이드 1개 | PresentationML 슬라이드·마스터·빈 레이아웃·테마 |
-| ODT | 빈 문단, A4 세로, 2.54cm 여백 |OpenDocument 1.3 text|
-| ODS | 빈 Sheet1 1개 |OpenDocument 1.3 스프레드시트|
-| ODP | 16:9 빈 슬라이드 1개 |OpenDocument 1.3 프레젠테이션|
+- 형식: DOCX; 초기 내용: 빈 문단, A4 세로, 2.54cm 여백; 구조: WordprocessingML 문서·스타일
+- 형식: XLSX; 초기 내용: Sheet1 1개, 데이터 없음, A1 선택; 구조: SpreadsheetML 통합 문서·워크시트·기본 스타일
+- 형식: PPTX; 초기 내용: 16:9 빈 슬라이드 1개; 구조: PresentationML 슬라이드·마스터·빈 레이아웃·테마
+- 형식: ODT; 초기 내용: 빈 문단, A4 세로, 2.54cm 여백; 구조: OpenDocument 1.3 text
+- 형식: ODS; 초기 내용: 빈 Sheet1 1개; 구조: OpenDocument 1.3 스프레드시트
+- 형식: ODP; 초기 내용: 16:9 빈 슬라이드 1개; 구조: OpenDocument 1.3 프레젠테이션
 
 ## 유지보수
 

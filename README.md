@@ -38,16 +38,14 @@ The default signing configuration is the `Developer ID Application: MUYEONG YUN 
 
 The only app bundle is `build/bin/Alright.app` and the Finder extension is the internal `Contents/PlugIns/AlrightFinderSync.appex`. Direct distribution uses Developer ID signing and hardened runtime; the Finder extension maintains App Sandbox, while the host uses accessibility permissions for automatic Finder name editing. App Store distribution enables App Sandbox for both bundles and uses Finder selection with manual Return instead of Accessibility APIs. Its signed `.pkg` is created directly from the canonical app and saved in `build/appstore/`. Full disk access and Apple Events automation permissions are not required. Local direct builds omit timestamps and notarization. App Store upload and review are separate from local build, test, and package signature verification. Current behavior and constraints are specified in [document creation](docs/DocumentCreation.md) and [App Store distribution](docs/AppStoreDistribution.md).
 
-|Document|Content|
-| --- | --- |
-|[Product and Technology Blueprint](docs/BLUEPRINT.md)|User, feature scope, right-click structure, native architecture, SDK utilization, monetization|
-|[Execution and Verification Plan](docs/DELIVERY.md)|Technical proof, implementation order, acceptance criteria, failure handling, release gate|
-|[Finder New Text Implementation](docs/FinderNewText.md)|Permission and extension structure, testing, actual Finder execution evidence|
-|[Various Document Creation](docs/DocumentCreation.md)|Alright submenu, 16 format, screen size, Finder name edit|
-|[Create Office document](docs/OfficeDocuments.md)|DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification|
-|[Hello World implementation](docs/HelloWorld.md)|Past verification record of initial host app implementation|
-|[Single app build](docs/SingleAppBuild.md)|Output path, rebuild/sign rules|
-|[App Store distribution](docs/AppStoreDistribution.md)|Sandboxed Finder workflow, distribution signing, installer package and verification|
+- Document: [Product and Technology Blueprint](docs/BLUEPRINT.md); Content: User, feature scope, right-click structure, native architecture, SDK utilization, monetization
+- Document: [Execution and Verification Plan](docs/DELIVERY.md); Content: Technical proof, implementation order, acceptance criteria, failure handling, release gate
+- Document: [Finder New Text Implementation](docs/FinderNewText.md); Content: Permission and extension structure, testing, actual Finder execution evidence
+- Document: [Various Document Creation](docs/DocumentCreation.md); Content: Alright submenu, 16 format, screen size, Finder name edit
+- Document: [Create Office document](docs/OfficeDocuments.md); Content: DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification
+- Document: [Hello World implementation](docs/HelloWorld.md); Content: Past verification record of initial host app implementation
+- Document: [Single app build](docs/SingleAppBuild.md); Content: Output path, rebuild/sign rules
+- Document: [App Store distribution](docs/AppStoreDistribution.md); Content: Sandboxed Finder workflow, distribution signing, installer package and verification
 
 <a id="핵심-결정"></a>
 
