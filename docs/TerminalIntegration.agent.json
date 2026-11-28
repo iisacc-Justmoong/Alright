@@ -1,0 +1,142 @@
+{
+  "format": "iisacc.agent-document",
+  "schema_version": 1,
+  "document_id": "urn:iisacc:document:301277adf266b67ceeb45927b92f79e4359b6ec6137d3def17f3f4fb9cb8854e",
+  "project": {
+    "id": "urn:iisacc:project:Product%2FUtility%2FAlright",
+    "name": "Alright",
+    "root": "Product/Utility/Alright",
+    "kind": "application"
+  },
+  "source": {
+    "path": "docs/TerminalIntegration.md",
+    "sha256": "20fd4efa0f33ce458abe67e40fba2932db9de60a6603d4008d5abd43b8ebdc31",
+    "bytes": 2243,
+    "line_count": 11,
+    "encoding": "utf-8",
+    "language": "ko"
+  },
+  "document": {
+    "title": "Finder 터미널 창과 탭",
+    "role": "guide",
+    "authority": "markdown_source"
+  },
+  "blocks": [
+    {
+      "id": "b000001",
+      "kind": "heading",
+      "start_line": 1,
+      "end_line": 1,
+      "raw": "# Finder 터미널 창과 탭\n",
+      "level": 1,
+      "title": "Finder 터미널 창과 탭"
+    },
+    {
+      "id": "b000002",
+      "kind": "blank",
+      "start_line": 2,
+      "end_line": 2,
+      "raw": "\n"
+    },
+    {
+      "id": "b000003",
+      "kind": "paragraph",
+      "start_line": 3,
+      "end_line": 3,
+      "raw": "Finder의 Alright 메뉴는 현재 디렉터리에서 `New Terminal Window Here`와 `New Terminal Tab Here`를 제공한다. 설정 앱이 종료되어 있어도 기존 사용자별 백그라운드 서비스가 일회성 요청을 받아 선택한 터미널에 대상 경로를 전달한다. 앱이 선택되지 않았을 때는 macOS Terminal을 사용한다.\n"
+    },
+    {
+      "id": "b000004",
+      "kind": "blank",
+      "start_line": 4,
+      "end_line": 4,
+      "raw": "\n"
+    },
+    {
+      "id": "b000005",
+      "kind": "paragraph",
+      "start_line": 5,
+      "end_line": 5,
+      "raw": "설정 창의 `Terminal` 항목에서 시스템 파일 선택 대화상자로 앱을 고른다. 선택한 앱의 Info.plist에 폴더 경로를 받는 창 및 탭용 macOS 서비스가 모두 있어야 한다. Terminal의 `newTerminalAtFolder` 서비스 쌍과 cmux·iTerm2·Ghostty 등의 지원 버전이 제공하는 `openWindow`·`openTab` 서비스 쌍을 인식한다. 지원하지 않는 앱을 선택하면 사유를 표시하고 이전 선택을 유지한다. 선택한 앱의 이름, 번들 식별자와 서비스 이름은 앱 그룹에 저장한다.\n"
+    },
+    {
+      "id": "b000006",
+      "kind": "blank",
+      "start_line": 6,
+      "end_line": 6,
+      "raw": "\n"
+    },
+    {
+      "id": "b000007",
+      "kind": "paragraph",
+      "start_line": 7,
+      "end_line": 7,
+      "raw": "서비스 호출에는 별도의 임시 pasteboard를 사용하여 실제 디렉터리 경로를 디렉터리 URL, 파일 목록과 텍스트로 전달한다. 셸 명령 문자열을 만들거나 기존 터미널 세션에 키 입력을 보내지 않으며 사용자의 클립보드를 변경하지 않는다. 서비스가 설치되지 않았거나 사용 불가능하면 성공으로 간주하지 않고 오류를 표시한다. macOS 서비스와 파일 시스템의 권한·가용성은 운영체제가 결정한다.\n"
+    },
+    {
+      "id": "b000008",
+      "kind": "blank",
+      "start_line": 8,
+      "end_line": 8,
+      "raw": "\n"
+    },
+    {
+      "id": "b000009",
+      "kind": "paragraph",
+      "start_line": 9,
+      "end_line": 9,
+      "raw": "Finder 요청은 기존 문서 요청과 같은 앱 그룹의 일회성 파일로 전달한다. 요청 유형, 절대 경로, 시각과 식별자를 검증하고 한 번만 처리한다. 문서 요청과 터미널 요청은 서로 바꿔 처리하지 않는다. 앱 실행 파일의 `terminal-window <absolute-path>` 및 `terminal-tab <absolute-path>` 명령도 동일한 백그라운드 경로를 사용한다.\n"
+    },
+    {
+      "id": "b000010",
+      "kind": "blank",
+      "start_line": 10,
+      "end_line": 10,
+      "raw": "\n"
+    },
+    {
+      "id": "b000011",
+      "kind": "paragraph",
+      "start_line": 11,
+      "end_line": 11,
+      "raw": "자동 테스트는 서비스 메타데이터 판별, 설정 저장과 실패 시 이전 선택 유지, 요청의 유효성·일회성, Finder 메뉴와 대상 보존, 창과 탭 각각의 서비스 전달을 대체 실행기로 검증한다. 실제 Finder, 터미널, 시스템 파일 선택창과 서비스 실행은 별도 실기 검증 범위이다.\n"
+    }
+  ],
+  "outline": [
+    {
+      "block_id": "b000001",
+      "parent_id": null,
+      "level": 1,
+      "title": "Finder 터미널 창과 탭",
+      "anchor": "finder-터미널-창과-탭",
+      "start_line": 1
+    }
+  ],
+  "indexes": {
+    "directive_candidates": [
+      {
+        "block_id": "b000007",
+        "line": 7,
+        "text": "서비스 호출에는 별도의 임시 pasteboard를 사용하여 실제 디렉터리 경로를 디렉터리 URL, 파일 목록과 텍스트로 전달한다. 셸 명령 문자열을 만들거나 기존 터미널 세션에 키 입력을 보내지 않으며 사용자의 클립보드를 변경하지 않는다. 서비스가 설치되지 않았거나 사용 불가능하면 성공으로 간주하지 않고 오류를 표시한다. macOS 서비스와 파일 시스템의 권한·가용성은 운영체제가 결정한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      },
+      {
+        "block_id": "b000009",
+        "line": 9,
+        "text": "Finder 요청은 기존 문서 요청과 같은 앱 그룹의 일회성 파일로 전달한다. 요청 유형, 절대 경로, 시각과 식별자를 검증하고 한 번만 처리한다. 문서 요청과 터미널 요청은 서로 바꿔 처리하지 않는다. 앱 실행 파일의 `terminal-window <absolute-path>` 및 `terminal-tab <absolute-path>` 명령도 동일한 백그라운드 경로를 사용한다.",
+        "basis": "lexical_match",
+        "context": "paragraph"
+      }
+    ],
+    "commands": [],
+    "links": [],
+    "tables": []
+  },
+  "provenance": {
+    "generator": "workspace-docs",
+    "version": "1.0.0",
+    "profile": "lossless-blocks-v1",
+    "derived": true
+  }
+}

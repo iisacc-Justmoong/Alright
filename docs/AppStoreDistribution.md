@@ -1,6 +1,6 @@
 # Mac App Store 패키지
 
-> 최종 상태 확인(2026-10-23, Asia/Seoul): ASC 실화면에서 스토어 이름 **Alright - New File**, 기존 빌드 `0.6.1 (9)`, 제출과 항목 모두 **Waiting for Review**를 다시 확인했다. 재제출 시각은 **2026-10-21 06:13 Asia/Seoul**이다. 2026-10-20 심사의 5.2.5 반려 사유는 앱 이름의 `Finder` 표현이었다. 현재 제출 메타데이터는 `resources/Appstore/metadata-en-US.json`, 최초 수정·재제출 기록은 `resources/.recovery/build-history-20261030/verification/review-metadata-20261021/result.json`, 최신 확인 기록은 `resources/.recovery/build-history-20261030/verification/review-metadata-20261023/result.json`을 따른다. 기존 pkg는 `resources/.recovery/build-history-20261030/appstore/Alright-0.6.1-9-macOS-AppStore.pkg`이며 가격·판매·자동 출시 설정을 변경하지 않았다. 아래 빌드 7·8의 dist/ 기록과 10월 15일 최초 제출 기록은 과거 이력이다.
+> 최종 상태 확인(2026-11-24, Asia/Seoul): 스토어 공개 버전은 `0.6.1 (9)`이며, `0.6.2 (10)`은 업로드와 Apple 서버 처리를 마치고 [App Review에서 심사 대기 중](https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/39302160-1782-4c97-8a4b-00205a6a0f67)이다. 공개 스토어 조회에서 미국 `$2.99`, 대한민국 `₩4,400`으로 가격 변경이 반영된 것을 확인했다. 2026-10월의 빌드와 심사 기록은 아래의 과거 이력이다.
 
 Alright의 App Store 배포 후보는 기존 canonical 앱 `build/bin/Alright.app`에서 직접 만든다. Finder Sync 확장도 같은 앱의 `Contents/PlugIns/AlrightFinderSync.appex`에 포함한다. 앱을 `dist/`, 다른 빌드 경로 또는 패키지 검증용 디렉터리에 복사하지 않는다. 새 패키지와 검증 manifest는 `build/appstore/`에만 생성한다. 기존 `dist/` 파일은 과거 업로드 이력으로 보존한다.
 
@@ -24,7 +24,7 @@ TestFlight에도 사용할 배포 후보는 호스트와 확장 프로파일 경
 
 `PackageAppStore.py`는 Python 표준 라이브러리와 macOS 기본 `codesign`, `security`, `openssl`, `productbuild`, `pkgutil`을 사용한다. `--installer-identity`는 반드시 명시해야 한다. 빌드 경로는 해당 저장소의 `build/`로 제한한다.
 
-패키지 파일명은 서명된 앱의 Info.plist에서 읽은 버전과 빌드 번호로 결정한다. 현재 수정본은 버전 `0.6.1`을 유지하고 호스트·확장의 빌드 번호를 `8`로 사용한다. 2026-10-09 15:34 KST에 빌드·로컬 검증·패키징을 완료하여 다음 산출물을 새로 생성하였다. 2026-10-09 당시 범위는 **Transporter에 추가하기 직전까지의 로컬 작업**이며 새 pkg의 온라인 검증과 전송은 수행하지 않았다.
+패키지 파일명은 서명된 앱의 Info.plist에서 읽은 버전과 빌드 번호로 결정한다. 2026-10-09 당시 후보는 버전 `0.6.1`과 호스트·확장의 빌드 번호 `8`을 사용했다. 당시 15:34 KST에 빌드·로컬 검증·패키징을 완료하여 다음 산출물을 생성하였다. 이 시점의 범위는 **Transporter에 추가하기 직전까지의 로컬 작업**이며 해당 시점에는 온라인 검증과 전송을 수행하지 않았다.
 
 - `dist/Alright-0.6.1-8-macOS-AppStore.pkg`
 - `dist/Alright-0.6.1-8-macOS-AppStore.sha256`
@@ -207,3 +207,13 @@ Apple의 2026-10-20 심사는 빌드 `0.6.1 (9)`에 대해 **5.2.5 Legal: Intell
 메시지 목록은 **Messages (1)**이며 기존 2026-10-20 심사의 5.2.5 통지만 있다. 추가 반려 통지는 관측되지 않았다. 이름 수정과 재제출이 이미 접수된 상태이므로 기존 심사 대기열을 유지했으며, 이번 확인에서는 제출 취소·중복 재제출·메타데이터 변경·빌드 재업로드·심사 답장 발송을 수행하지 않았다. 심사 승인과 공개 출시를 확인한 결과는 아니다.
 
 이번 실화면 확인 결과는 `resources/.recovery/build-history-20261030/verification/review-metadata-20261023/result.json`에 별도로 기록했다. 소스 코드와 앱 번들은 변경하지 않았다.
+
+## 2026-11-24 버전 0.6.2 배포
+
+현재 소스와 기존 미커밋 변경을 보존하여 프로젝트 버전을 `0.6.2`, 빌드 번호를 `10`으로 올렸다. `CMakeLists.txt`의 `ALRIGHT_BUILD_NUMBER`를 호스트와 Finder Sync 확장의 Info.plist 템플릿에 함께 적용하며, `Alright.Bundle`은 두 번들의 제출 버전과 빌드 번호를 검사한다. 기존 프로비저닝 프로파일과 Apple Distribution·Mac Installer Distribution 신원으로 Release App Store 번들을 빌드하고 CTest 14개를 모두 통과했다. 앱을 실행하거나 실제 Finder·터미널 상호작용을 검증하지는 않았다.
+
+로컬 서명·패키지 검증을 통과한 `build/appstore/Alright-0.6.2-10-macOS-AppStore.pkg`의 SHA-256은 `7b9da1b34ac2f725aedeaae68c70484bf5799f30a6740e1ddd9371cbde465a22`이다. Transporter는 2026-11-24 13:16 KST에 해당 버전·빌드의 Deliver 완료와 이후 서버 처리 완료를 표시했다. App Store Connect의 빌드 업로드에서도 `0.6.2 (10)`이 완료로 표시되었다. 별도의 Transporter Verify는 실행하지 않았다. 운영체제의 CryptoKit을 통한 SHA-256 사용을 확인하고, 앱이 질문에 열거된 별도 암호화 알고리즘을 구현하지 않는 것으로 수출 규정 질문에 답변했다.
+
+App Store Connect의 영어 설명과 심사 안내를 현재 Finder·백그라운드·터미널 경로에 맞추고 `resources/Appstore/metadata-en-US.json`에도 기록했다. 제출 초안에 `0.6.2 (10)`을 연결하여 2026-11-24 13:18 KST에 심사를 제출했다. [제출 상세](https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/39302160-1782-4c97-8a4b-00205a6a0f67)에서 제출과 항목 모두 **심사 대기 중**이다. 기존의 심사 승인 후 자동 출시 설정을 유지한다. 심사 승인과 공개 출시는 아직 확인되지 않았다.
+
+App Store Connect의 미국 기준 가격을 `$0.99`에서 `$2.99`로 즉시 변경했다. Apple의 지역별 계산에 따른 대한민국 현재 가격은 `₩4,400`이다. ASC에서 새 현재 가격을 확인한 직후 공개 미국 iTunes 조회에는 이전 가격이 남아 있었으나, 이후 재조회에서 미국 `$2.99`와 대한민국 `₩4,400`을 확인했다. 이 조회에서 공개 버전은 여전히 `0.6.1`이었다. 공개 스토어의 가격 전파와 새 버전의 심사 결과는 ASC 설정·제출과 구분한다.

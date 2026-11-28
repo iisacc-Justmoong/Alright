@@ -2,7 +2,7 @@
 
 2026-09-25 · 버전 0.6.1 · Swift 6 · macOS 전용
 
-**우클릭 → Alright → 파일 생성 → Finder에서 제목 입력.format**으로 끝난다. 생성 후 기본 앱이나 Adobe 앱을 실행하지 않는다. Finder가 파일명 본문을 선택하고 확장자를 유지한 채 이름 편집 상태가 된다. Return으로 이름을 확정한다. 같은 이름이 존재하면 초기 파일명에 ` 2`, ` 3`을 붙이며 기존 파일을 덮어쓰지 않는다.
+**우클릭 → Alright → 파일 생성 → Finder에서 제목 입력**으로 사용한다. 생성 후 기본 앱이나 Adobe 앱을 실행하지 않는다. 접근성 권한이 있으면 직접 배포판은 Finder 이름 편집을 시작한다. 그렇지 않거나 App Store 모드이면 생성 파일을 선택하고 사용자가 Return으로 편집한다. 같은 이름이 존재하면 초기 파일명에 ` 2`, ` 3`을 붙이며 기존 파일을 덮어쓰지 않는다.
 
 - 메뉴: 새 텍스트; 형식: `.txt`; 초기 문서: 0바이트
 - 메뉴: 새로운 마크다운; 형식: `.md`; 초기 문서: 0바이트
@@ -51,17 +51,17 @@ ctest --test-dir build --output-on-failure
 
 ## 권한과 처리 흐름
 
-Finder 이름 편집에는 macOS 접근성(최신 OS의 Device Control and Data Access) 권한이 필요하다. 최초 설정 화면의 **Enable Filename Editing…**에서 설정한다. Finder 확장은 App Sandbox를 유지한다. 다른 앱의 UI에 접근하는 호스트는 App Sandbox 밖에서 실행하며 Developer ID 서명과 hardened runtime을 유지한다. 등록 폴더·북마크·device/inode 검증과 경로 이탈 차단은 그대로 적용한다. 전체 디스크 접근이나 Adobe 자동화 권한은 사용하지 않는다.
+Finder 확장은 App Sandbox를 유지하고 시스템 루트와 마운트된 볼륨을 감시한다. 직접 배포 백그라운드 서비스는 운영체제가 허용한 위치에 생성한다. App Store 서비스는 저장된 북마크를 재사용하거나 대상 또는 상위 폴더를 선택받는다. 직접 배포판에서 접근성 권한이 있으면 Finder 이름 편집을 자동으로 시작하고, 권한이 없거나 App Store 모드이면 파일을 선택해 수동 편집을 지원한다. 저장된 폴더의 device/inode와 운영체제 접근 제한은 유지한다. 상세 계약은 [Finder 전역 메뉴](GlobalFinderMenu.md)와 [백그라운드 실행](BackgroundOperation.md)을 참조한다.
 
-- `FolderStore.swift`: 요청 버전 3으로 문서 종류·화면 크기·대상 경로를 전달한다. 버전 1·2 요청 호환, 만료·중복·유효하지 않은 크기 거부를 유지한다.
-- `FinderSync.swift`: 각 메뉴의 경로·종류·화면 크기를 tag로 보존하며 호스트는 활성화하지 않고 호출한다.
+- `FolderStore.swift`: 버전 4 전역 요청으로 문서 종류·화면 크기·대상 경로를 전달한다. 버전 1–3 요청 호환, 만료·중복·잘못된 경로와 크기 거부를 유지한다.
+- `FinderSync.swift`: 루트와 마운트된 볼륨을 감시하고 연결·분리 시 갱신한다. 메뉴의 경로·종류·화면 크기를 tag로 보존하고 일회성 요청을 XPC로 서비스에 전달한다.
 - `DocumentCreator.swift`: 숨김 임시 파일에 전체 내용을 기록·fsync 후 `renameatx_np(RENAME_EXCL)`로 게시한다. 오류 시 임시 파일을 정리한다.
-- `DocumentService.swift`: 등록 경로와 파일 권한을 검증하고 문서 생성만 수행한다.
+- `DocumentService.swift`: 직접 배포판은 대상 경로에 생성하고 샌드박스 배포판은 기존 또는 새 폴더 권한을 검증한다. 이전 요청은 기존 등록 폴더 ID를 검사한다.
 - `FinderRenamer.swift`: Finder에 파일을 표시한 뒤 **실제로 단일 선택된 파일 URL이 생성 파일과 일치하는지** 확인한다. Finder의 Rename 메뉴를 접근성 API로 누른 뒤 이름 편집 포커스를 확인하고 종료한다. 무조건적인 Return 키 입력·편집기 열기는 없다. 다른 선택을 감지하면 이름 변경 명령을 실행하지 않는다.
-- `AppDelegate.swift`: URL로 시작한 경우 설정 창을 표시하지 않고 요청을 직렬 처리한다. 일반 앱 실행·재열기에는 설정 창을 보여준다.
+- `DocumentWorker.swift`: 설정 앱과 독립된 사용자 세션에서 요청을 직렬 처리하고 샌드박스 권한이 없으면 macOS 폴더 선택창을 표시한다.
 
-권한이 없으면 설정 안내를 표시하며 파일 생성 전에 중단한다. 파일 생성 후 Finder 응답에 실패하면 파일은 보존하고 오류를 표시한다.
+권한 선택을 취소하거나 다른 위치를 선택하면 파일 생성 전에 중단한다. macOS 또는 파일 시스템이 쓰기를 거부하면 오류를 표시한다. 파일 생성 후 Finder 응답에 실패하면 파일은 보존하고 오류를 표시한다.
 
 ## 검증
 
-CTest 7개는 TXT 충돌·동시 생성·경로 이탈, 16종 생성, Office ZIP·XML·관계·빈 문서 구조, PSD ImageIO 디코딩, AI PDF/native 크기 일치, 5120×2880·1513×983·1080×1920·1×1 생성과 잘못된 크기 거부, 요청 프로토콜, 메뉴 전달, 앱 수명주기, 단일 앱·서명을 검증한다. `resources/.recovery/build-history-20261030/verification/rename/status.json`에 이름 편집의 실제 검증 상태를, `resources/.recovery/build-history-20261030/verification/office/`에 Office 검증 기록을 보관한다. 접근성 권한이 꺼진 현재 개발 컴퓨터에서 이름 편집의 실기기 검증은 미완료이다.
+CTest 14개가 TXT 충돌·동시 생성·경로 이탈, 16종 생성, Office 문서 구조, PSD·AI 크기, 전역 및 기존 요청, 메뉴와 볼륨 목록, 권한 재사용·취소, 서비스 요청 직렬화, 터미널 연동, 로그인 설정과 SwiftUI 연결, 단일 앱·서명을 검증한다. 실제 Finder 노출, 서비스 시작과 샌드박스 선택창은 이번에 실행 검증하지 않았다. 과거 검증 자료는 `resources/.recovery/build-history-20261030/verification/`에 보관한다.

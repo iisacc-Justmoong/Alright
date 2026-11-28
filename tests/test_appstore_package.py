@@ -54,6 +54,9 @@ DISTRIBUTION_XML = f'''<installer-gui-script minSpecVersion="2">
 </installer-gui-script>'''
 PAYLOAD = "\n".join((".", "./Alright.app", "./Alright.app/Contents/Info.plist",
                      "./Alright.app/Contents/MacOS/Alright",
+                     "./Alright.app/Contents/MacOS/AlrightDaemon",
+                     "./Alright.app/Contents/Library/LaunchAgents/com.iisacc.Alright.worker.plist",
+                     "./Alright.app/Contents/Library/LaunchAgents/com.iisacc.Alright.login.plist",
                      "./Alright.app/Contents/PlugIns/AlrightFinderSync.appex/Contents/Info.plist",
                      "./Alright.app/Contents/PlugIns/AlrightFinderSync.appex/Contents/MacOS/AlrightFinderSync"))
 
@@ -234,7 +237,7 @@ class AppStorePackageTests(unittest.TestCase):
                 PACKAGE.validate_package_signature(package_signature().replace(original, replacement), INSTALLER, SHA256)
 
     def test_payload_contains_application_and_extension(self):
-        self.assertEqual(len(PACKAGE.validate_payload_files(PAYLOAD)), 5)
+        self.assertEqual(len(PACKAGE.validate_payload_files(PAYLOAD)), 8)
 
     def test_payload_accepts_only_exact_root_appledouble_app_metadata(self):
         paths = PACKAGE.validate_payload_files(PAYLOAD + "\n./._Alright.app")
@@ -250,6 +253,11 @@ class AppStorePackageTests(unittest.TestCase):
     def test_payload_missing_extension_is_rejected(self):
         with self.assertRaisesRegex(PACKAGE.PackagingError, "missing"):
             PACKAGE.validate_payload_files("\n".join(PAYLOAD.splitlines()[:4]))
+
+    def test_payload_missing_background_service_is_rejected(self):
+        for name in ("AlrightDaemon", "com.iisacc.Alright.worker.plist", "com.iisacc.Alright.login.plist"):
+            with self.subTest(missing=name), self.assertRaisesRegex(PACKAGE.PackagingError, "missing"):
+                PACKAGE.validate_payload_files("\n".join(line for line in PAYLOAD.splitlines() if not line.endswith(name)))
 
     def test_package_metadata_matches_app(self):
         component = PACKAGE.validate_package_info(COMPONENT_XML, APP_INFO)

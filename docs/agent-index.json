@@ -13,22 +13,22 @@
     {
       "document_id": "urn:iisacc:document:bd0e89a66e2258f6e187f632f2ec95f98df9186ee13b6c18f23c3199a234a4cb",
       "source": "AGENT.md",
-      "agent_json": "docs/entrypoints/AGENT.agent.json",
+      "agent_json": "docs/Entrypoints/AGENT.agent.json",
       "source_sha256": "e835373a1f7e877a9542a763b4b345481c9a7e3cb25baf402ed2693eab599c26",
       "role": "instructions"
     },
     {
       "document_id": "urn:iisacc:document:651fa3127ab6acc465e443ae51aa0753c6e43b8c96cd196ba94aa4747fc27859",
       "source": "README.md",
-      "agent_json": "docs/entrypoints/README.agent.json",
-      "source_sha256": "706d373922b860eeb434fec1ee522d19a48a4f22c7900d638ac9e4170fda01bb",
+      "agent_json": "docs/Entrypoints/README.agent.json",
+      "source_sha256": "4341b457b5cd067f65e1b208e192512ed3c6e8fff494fafba756ac262a6a4409",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:58cb94c5448a336c19d3cdef6e05ddb19d2f47fcad6527105696c07fe040a6d4",
       "source": "docs/AppStoreDistribution.md",
       "agent_json": "docs/AppStoreDistribution.agent.json",
-      "source_sha256": "0ddd78e101a657420e5a86a101cb8826d933644563ea27c1981acc0faa4b5bb1",
+      "source_sha256": "9ce225b45d0f05f7a6d5f64fc410878a4a7b515ccf5088aeb641609516841286",
       "role": "guide"
     },
     {
@@ -36,6 +36,13 @@
       "source": "docs/BLUEPRINT.md",
       "agent_json": "docs/BLUEPRINT.agent.json",
       "source_sha256": "01274c8fa007bc7ce79e767a4f31a623b75d8a28f1e00fbfdd48e92b82b7a651",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:f972d72cc2545538f09012415be5b06fd167cd89ba7eb7caef9f9d9a97d3ba93",
+      "source": "docs/BackgroundOperation.md",
+      "agent_json": "docs/BackgroundOperation.agent.json",
+      "source_sha256": "022e7e485dcab5aafeefc52b04f8e87ca6a3fdbdf975bbd5873964960b28e362",
       "role": "guide"
     },
     {
@@ -49,7 +56,7 @@
       "document_id": "urn:iisacc:document:ebb36938970ec87c5ca0473abd8282512d955012770f04c3a4eb10eab35f50d6",
       "source": "docs/DocumentCreation.md",
       "agent_json": "docs/DocumentCreation.agent.json",
-      "source_sha256": "5ecf76da528539cc1611952759d84756754be9bbf91ad054974093f86755a65c",
+      "source_sha256": "0d011de7d1f937e3afd42f890408f60815fadb601b216f8bc1cc8cdde98ee742",
       "role": "guide"
     },
     {
@@ -64,6 +71,13 @@
       "source": "docs/FinderNewText.md",
       "agent_json": "docs/FinderNewText.agent.json",
       "source_sha256": "332f056514b272d3e2e4f689cbd0263f9171dbad602e7647159c9d6bb6862d68",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:d2f13375d0db11cfd4d370437495d050e0a60beb3e199c488e53b565ec22fed5",
+      "source": "docs/GlobalFinderMenu.md",
+      "agent_json": "docs/GlobalFinderMenu.agent.json",
+      "source_sha256": "7c0626af6c972d6543dde763324544eae3c612f9f111932462f2e93db3c0769c",
       "role": "guide"
     },
     {
@@ -84,14 +98,21 @@
       "document_id": "urn:iisacc:document:ebe5eee85dbbf41c203052bce0a71a3f965c75079c5645fa6ffd04eada981029",
       "source": "docs/README.md",
       "agent_json": "docs/README.agent.json",
-      "source_sha256": "1fc94623fce9781ee03f5fbac82442ab9421562891df33751f7c062bc97ac9a2",
+      "source_sha256": "ea8a38e2abb4153349a3578a887b6e8e3c22a57a037d78b851dceac00e7a30d6",
       "role": "overview"
     },
     {
       "document_id": "urn:iisacc:document:b095043902eb6d8e3069475bb9b5a8fced7232fdd279340f10743b4f32d5349c",
       "source": "docs/SingleAppBuild.md",
       "agent_json": "docs/SingleAppBuild.agent.json",
-      "source_sha256": "a38d6d0f7afd2b3f19d898861ecc3c79b604562b35463b63b8cb9faebc54e781",
+      "source_sha256": "b5a135a500b5bde29290a52fe659c92fa2e1b0202b852defca592e378bc5c82e",
+      "role": "guide"
+    },
+    {
+      "document_id": "urn:iisacc:document:301277adf266b67ceeb45927b92f79e4359b6ec6137d3def17f3f4fb9cb8854e",
+      "source": "docs/TerminalIntegration.md",
+      "agent_json": "docs/TerminalIntegration.agent.json",
+      "source_sha256": "20fd4efa0f33ce458abe67e40fba2932db9de60a6603d4008d5abd43b8ebdc31",
       "role": "guide"
     },
     {
@@ -105,13 +126,13 @@
       "document_id": "urn:iisacc:document:954dfe993ede32ff6feedd1773b60906a8eda48ec9dde334bacde89bb68c3704",
       "source": "docs/documentation-structure.md",
       "agent_json": "docs/documentation-structure.agent.json",
-      "source_sha256": "f9c700703ee039e70b7ba3c0f9bba38c6669929d77ccddbf7824374160766c5d",
+      "source_sha256": "45fdfc6c426b9dbd2cd421cdd6eee69382807ac38b01b6f11b7ddfa69d908ad9",
       "role": "guide"
     },
     {
       "document_id": "urn:iisacc:document:cd10e2d2419e8cf846a4a10fcd3ab14721f72b23b9909be4d46d0ec7591c1e7b",
       "source": "resources/AppIcon/README.md",
-      "agent_json": "docs/mirrors/resources/AppIcon/README.agent.json",
+      "agent_json": "docs/Mirrors/Resources/AppIcon/README.agent.json",
       "source_sha256": "315e43300e6e63ce63542d7640492adc30b4bb729248b147d20b7263a7e42c1d",
       "role": "overview"
     }

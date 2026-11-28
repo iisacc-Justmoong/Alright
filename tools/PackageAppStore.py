@@ -386,9 +386,12 @@ def validate_payload_files(output):
                 "The package payload contains another application.")
         paths.append(str(path))
     required = {"Alright.app/Contents/Info.plist", "Alright.app/Contents/MacOS/Alright",
+                "Alright.app/Contents/MacOS/AlrightDaemon",
+                "Alright.app/Contents/Library/LaunchAgents/com.iisacc.Alright.worker.plist",
+                "Alright.app/Contents/Library/LaunchAgents/com.iisacc.Alright.login.plist",
                 "Alright.app/Contents/PlugIns/AlrightFinderSync.appex/Contents/Info.plist",
                 "Alright.app/Contents/PlugIns/AlrightFinderSync.appex/Contents/MacOS/AlrightFinderSync"}
-    require(required.issubset(paths), "The package payload is missing the application or Finder Sync extension.")
+    require(required.issubset(paths), "The package payload is missing the application, background service or Finder Sync extension.")
     return paths
 
 

@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "706d373922b860eeb434fec1ee522d19a48a4f22c7900d638ac9e4170fda01bb",
-    "bytes": 8057,
-    "line_count": 69,
+    "sha256": "4341b457b5cd067f65e1b208e192512ed3c6e8fff494fafba756ac262a6a4409",
+    "bytes": 8318,
+    "line_count": 71,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -71,7 +71,7 @@
       "kind": "paragraph",
       "start_line": 7,
       "end_line": 7,
-      "raw": "It is currently a macOS-only app whose workflow ends with **right-click an empty space in Finder → Alright → create a file → enter its name in Finder**. The direct distribution build starts Finder filename editing automatically. The App Store build selects the created file in Finder; press Return to edit its name. It supports 16 formats: TXT, Markdown, RTF, PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, JSON, CSV, HTML, SVG, Photoshop PSD, and Illustrator AI. It uses Swift 6, AppKit, and Finder Sync, and requires neither Qt nor an external runtime. The app icon uses the Illustrator artwork in `resources/AppIcon/`; screen and menu icons use SF Symbols.\n"
+      "raw": "It is currently a macOS-only utility whose workflow starts with **right-click an empty space in Finder → Alright**. It creates documents or opens a terminal window or tab in that folder. A user-session background service handles Finder requests independently of the settings app. It supports 16 document formats: TXT, Markdown, RTF, PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, JSON, CSV, HTML, SVG, Photoshop PSD, and Illustrator AI. The settings window uses SwiftUI; the Finder adapter and background service use Swift and macOS frameworks. Qt is not required.\n"
     },
     {
       "id": "b000008",
@@ -115,7 +115,7 @@
       "kind": "paragraph",
       "start_line": 13,
       "end_line": 13,
-      "raw": "To provide macOS, Swift   6, Xcode, CMake   3.24 or higher, Ninja, Python   3, and a valid macOS code signing certificate are required. Python Standard libraries are used only to package and test Office documents during build. The deployed app creates files without Python ·Office· LibreOffice installation. Run from the project directory.\n"
+      "raw": "The build requires macOS, C++23, Swift 6, Xcode, CMake 3.31 or later, Ninja, Python 3, the installed iiSDKCore and iiFileProvider Swift packages, and a valid signing certificate. Python is used for build and test tooling; it is not required by the deployed app.\n"
     },
     {
       "id": "b000014",
@@ -202,31 +202,31 @@
       "kind": "list",
       "start_line": 31,
       "end_line": 35,
-      "raw": "1. Enable the Alright extension in `Finder Extension Settings…`. Registration and activation have been completed on the current development computer.\n2. Select a folder to use as `Add Folder…` and grant read/write permissions. The selected folder and subfolders are the targets.\n3. In a direct distribution build, set the macOS accessibility permission required for automatic Finder name editing in `Enable Filename Editing…`. The App Store build does not request this permission.\n4. Open the folder in Finder and **right-click empty space → Alright → select desired document type**.\n5. The direct distribution build starts filename editing in Finder. In the App Store build, the created file is selected in Finder; press Return to edit its name. If the name already exists, ` 2` and ` 3` are appended. TXT is 0 bytes and PSD ·AI is created with the pixel size of the right-clicked screen. The editor is not automatically opened. Initial content by format is specified in [document creation](docs/DocumentCreation.md).\n",
+      "raw": "1. Enable Alright in macOS System Settings under Login Items & Extensions → Finder Extensions, and allow its background service if the system requests approval.\n2. Open Alright once to register the on-demand service. Choose a compatible **Terminal** app if desired; **Launch at login** controls whether the service starts immediately at login.\n3. Open any filesystem folder in Finder and **right-click empty space → Alright → select the desired document type or terminal window/tab**. The on-demand service handles requests even after the settings app quits and even when Launch at login is off.\n4. If the sandboxed App Store build needs access, allow the target folder or one of its parent folders in the system picker. Saved grants are reused. Filesystem, privacy and read-only restrictions still apply.\n5. The direct build starts Finder filename editing if its accessibility permission is available. Otherwise, and in the App Store build, the created file is selected; press Return to rename it. Existing names are preserved by adding ` 2`, ` 3`, and so on. See [document creation](docs/DocumentCreation.md) for format details.\n",
       "items": [
         {
           "marker": "1.",
-          "text": "Enable the Alright extension in `Finder Extension Settings…`. Registration and activation have been completed on the current development computer.",
+          "text": "Enable Alright in macOS System Settings under Login Items & Extensions → Finder Extensions, and allow its background service if the system requests approval.",
           "checked": null
         },
         {
           "marker": "2.",
-          "text": "Select a folder to use as `Add Folder…` and grant read/write permissions. The selected folder and subfolders are the targets.",
+          "text": "Open Alright once to register the on-demand service. Choose a compatible **Terminal** app if desired; **Launch at login** controls whether the service starts immediately at login.",
           "checked": null
         },
         {
           "marker": "3.",
-          "text": "In a direct distribution build, set the macOS accessibility permission required for automatic Finder name editing in `Enable Filename Editing…`. The App Store build does not request this permission.",
+          "text": "Open any filesystem folder in Finder and **right-click empty space → Alright → select the desired document type or terminal window/tab**. The on-demand service handles requests even after the settings app quits and even when Launch at login is off.",
           "checked": null
         },
         {
           "marker": "4.",
-          "text": "Open the folder in Finder and **right-click empty space → Alright → select desired document type**.",
+          "text": "If the sandboxed App Store build needs access, allow the target folder or one of its parent folders in the system picker. Saved grants are reused. Filesystem, privacy and read-only restrictions still apply.",
           "checked": null
         },
         {
           "marker": "5.",
-          "text": "The direct distribution build starts filename editing in Finder. In the App Store build, the created file is selected in Finder; press Return to edit its name. If the name already exists, ` 2` and ` 3` are appended. TXT is 0 bytes and PSD ·AI is created with the pixel size of the right-clicked screen. The editor is not automatically opened. Initial content by format is specified in [document creation](docs/DocumentCreation.md).",
+          "text": "The direct build starts Finder filename editing if its accessibility permission is available. Otherwise, and in the App Store build, the created file is selected; press Return to rename it. Existing names are preserved by adding ` 2`, ` 3`, and so on. See [document creation](docs/DocumentCreation.md) for format details.",
           "checked": null
         }
       ]
@@ -243,7 +243,7 @@
       "kind": "paragraph",
       "start_line": 37,
       "end_line": 37,
-      "raw": "`Remove` removes folder registration and access permissions saved by the app. User files are not deleted. Closing the window or `⌘W` closes only the window, while `⌘Q` exits the app. Even if the app is terminated, it is re-executed by the New Text request of the active Finder extension.\n"
+      "raw": "The service is a separate per-user LaunchAgent, not the settings application. macOS can revoke background-service authorization; if it does, Finder reports that the service is unavailable. The app executable accepts `status`, `register-worker`, `unregister-worker`, `enable-login`, and `disable-login` commands without opening a window. `terminal-window <absolute-path>` and `terminal-tab <absolute-path>` dispatch the corresponding action to the worker. See [background operation](docs/BackgroundOperation.md) and [terminal integration](docs/TerminalIntegration.md).\n"
     },
     {
       "id": "b000028",
@@ -257,7 +257,7 @@
       "kind": "paragraph",
       "start_line": 39,
       "end_line": 39,
-      "raw": "The only app bundle is `build/bin/Alright.app` and the Finder extension is the internal `Contents/PlugIns/AlrightFinderSync.appex`. Direct distribution uses Developer ID signing and hardened runtime; the Finder extension maintains App Sandbox, while the host uses accessibility permissions for automatic Finder name editing. App Store distribution enables App Sandbox for both bundles and uses Finder selection with manual Return instead of Accessibility APIs. Its signed `.pkg` is created directly from the canonical app and saved in `build/appstore/`. Full disk access and Apple Events automation permissions are not required. Local direct builds omit timestamps and notarization. App Store upload and review are separate from local build, test, and package signature verification. Current behavior and constraints are specified in [document creation](docs/DocumentCreation.md) and [App Store distribution](docs/AppStoreDistribution.md).\n"
+      "raw": "The only app bundle is `build/bin/Alright.app`; it contains the Finder extension, a plain background executable, LaunchAgent definitions and the signed native SDK libraries. The direct build uses Developer ID signing and hardened runtime. The App Store configuration sandboxes the app, extension and background executable and uses manual Finder renaming. Its signed `.pkg` is created directly from the canonical app in `build/appstore/`. Local direct builds omit timestamps and notarization; building or testing does not constitute App Store approval or actual Finder validation.\n"
     },
     {
       "id": "b000030",
@@ -268,10 +268,10 @@
     },
     {
       "id": "b000031",
-      "start_line": 41,
-      "end_line": 48,
-      "raw": "- Document: [Product and Technology Blueprint](docs/BLUEPRINT.md); Content: User, feature scope, right-click structure, native architecture, SDK utilization, monetization\n- Document: [Execution and Verification Plan](docs/DELIVERY.md); Content: Technical proof, implementation order, acceptance criteria, failure handling, release gate\n- Document: [Finder New Text Implementation](docs/FinderNewText.md); Content: Permission and extension structure, testing, actual Finder execution evidence\n- Document: [Various Document Creation](docs/DocumentCreation.md); Content: Alright submenu, 16 format, screen size, Finder name edit\n- Document: [Create Office document](docs/OfficeDocuments.md); Content: DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification\n- Document: [Hello World implementation](docs/HelloWorld.md); Content: Past verification record of initial host app implementation\n- Document: [Single app build](docs/SingleAppBuild.md); Content: Output path, rebuild/sign rules\n- Document: [App Store distribution](docs/AppStoreDistribution.md); Content: Sandboxed Finder workflow, distribution signing, installer package and verification\n",
       "kind": "list",
+      "start_line": 41,
+      "end_line": 50,
+      "raw": "- Document: [Product and Technology Blueprint](docs/BLUEPRINT.md); Content: User, feature scope, right-click structure, native architecture, SDK utilization, monetization\n- Document: [Execution and Verification Plan](docs/DELIVERY.md); Content: Technical proof, implementation order, acceptance criteria, failure handling, release gate\n- Document: [Finder New Text Implementation](docs/FinderNewText.md); Content: Permission and extension structure, testing, actual Finder execution evidence\n- Document: [Various Document Creation](docs/DocumentCreation.md); Content: Alright submenu, 16 format, screen size, Finder name edit\n- Document: [Background operation](docs/BackgroundOperation.md); Content: On-demand service, login startup and authorization\n- Document: [Terminal integration](docs/TerminalIntegration.md); Content: Application selection, Finder actions and macOS services\n- Document: [Create Office document](docs/OfficeDocuments.md); Content: DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification\n- Document: [Hello World implementation](docs/HelloWorld.md); Content: Past verification record of initial host app implementation\n- Document: [Single app build](docs/SingleAppBuild.md); Content: Output path, rebuild/sign rules\n- Document: [App Store distribution](docs/AppStoreDistribution.md); Content: Sandboxed Finder workflow, distribution signing, installer package and verification\n",
       "items": [
         {
           "marker": "-",
@@ -291,6 +291,16 @@
         {
           "marker": "-",
           "text": "Document: [Various Document Creation](docs/DocumentCreation.md); Content: Alright submenu, 16 format, screen size, Finder name edit",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Background operation](docs/BackgroundOperation.md); Content: On-demand service, login startup and authorization",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [Terminal integration](docs/TerminalIntegration.md); Content: Application selection, Finder actions and macOS services",
           "checked": null
         },
         {
@@ -318,29 +328,29 @@
     {
       "id": "b000032",
       "kind": "blank",
-      "start_line": 49,
-      "end_line": 49,
-      "raw": "\n"
-    },
-    {
-      "id": "b000033",
-      "kind": "html",
-      "start_line": 50,
-      "end_line": 50,
-      "raw": "<a id=\"핵심-결정\"></a>\n"
-    },
-    {
-      "id": "b000034",
-      "kind": "blank",
       "start_line": 51,
       "end_line": 51,
       "raw": "\n"
     },
     {
-      "id": "b000035",
-      "kind": "heading",
+      "id": "b000033",
+      "kind": "html",
       "start_line": 52,
       "end_line": 52,
+      "raw": "<a id=\"핵심-결정\"></a>\n"
+    },
+    {
+      "id": "b000034",
+      "kind": "blank",
+      "start_line": 53,
+      "end_line": 53,
+      "raw": "\n"
+    },
+    {
+      "id": "b000035",
+      "kind": "heading",
+      "start_line": 54,
+      "end_line": 54,
       "raw": "## Core decision\n",
       "level": 2,
       "title": "Core decision"
@@ -348,30 +358,30 @@
     {
       "id": "b000036",
       "kind": "blank",
-      "start_line": 53,
-      "end_line": 53,
+      "start_line": 55,
+      "end_line": 55,
       "raw": "\n"
     },
     {
       "id": "b000037",
       "kind": "list",
-      "start_line": 54,
-      "end_line": 58,
-      "raw": "- The product is a macOS -specific Finder extension. It focuses on file creation, path copy, and destination copy/move.\n- First validate Finder Sync's suitability, exposure scope, and permission transfer. It does not guarantee behavior in all folders.\n- File creation, permission storage, AppKit   UI , and implement the Finder Sync extension as Swift   6 . No Qt dependencies are introduced.\n- Basic file operations work without accounts and servers. Paid features and pricing are business hypotheses to validate.\n- Create documents in the registered folder. 0.5.0 ends with Finder name editing. PSD · AI format is verified with Photoshop ·Illustrator. Path copy, file copy, and move are subsequent scopes.\n",
+      "start_line": 56,
+      "end_line": 60,
+      "raw": "- The product is a macOS-specific Finder extension. It supports document creation and terminal access; path copy and destination copy/move remain future scopes.\n- Finder Sync monitors the system root and mounted volumes; menu display and filesystem access are separate. See [global Finder menu](docs/GlobalFinderMenu.md) for platform limits and verification status.\n- SwiftUI owns the native settings view; the existing iiSDK view model and macOS adapters implement the login setting, Finder integration and background worker without Qt.\n- Basic file operations work without accounts and servers. Paid features and pricing are business hypotheses to validate.\n- Create documents in Finder folders permitted by macOS. Finder selects each result and starts filename editing when the applicable permission is available. Path copy, file copy, and move are subsequent scopes.\n",
       "items": [
         {
           "marker": "-",
-          "text": "The product is a macOS -specific Finder extension. It focuses on file creation, path copy, and destination copy/move.",
+          "text": "The product is a macOS-specific Finder extension. It supports document creation and terminal access; path copy and destination copy/move remain future scopes.",
           "checked": null
         },
         {
           "marker": "-",
-          "text": "First validate Finder Sync's suitability, exposure scope, and permission transfer. It does not guarantee behavior in all folders.",
+          "text": "Finder Sync monitors the system root and mounted volumes; menu display and filesystem access are separate. See [global Finder menu](docs/GlobalFinderMenu.md) for platform limits and verification status.",
           "checked": null
         },
         {
           "marker": "-",
-          "text": "File creation, permission storage, AppKit   UI , and implement the Finder Sync extension as Swift   6 . No Qt dependencies are introduced.",
+          "text": "SwiftUI owns the native settings view; the existing iiSDK view model and macOS adapters implement the login setting, Finder integration and background worker without Qt.",
           "checked": null
         },
         {
@@ -381,7 +391,7 @@
         },
         {
           "marker": "-",
-          "text": "Create documents in the registered folder. 0.5.0 ends with Finder name editing. PSD · AI format is verified with Photoshop ·Illustrator. Path copy, file copy, and move are subsequent scopes.",
+          "text": "Create documents in Finder folders permitted by macOS. Finder selects each result and starts filename editing when the applicable permission is available. Path copy, file copy, and move are subsequent scopes.",
           "checked": null
         }
       ]
@@ -389,36 +399,36 @@
     {
       "id": "b000038",
       "kind": "blank",
-      "start_line": 59,
-      "end_line": 59,
-      "raw": "\n"
-    },
-    {
-      "id": "b000039",
-      "kind": "paragraph",
-      "start_line": 60,
-      "end_line": 60,
-      "raw": "Blueprint creation date: 2026-09-20. Swift transition date: 2026-09-25. Facts verified in technical documentation, product design hypotheses, and unverified items are distinguished in each document.\n"
-    },
-    {
-      "id": "b000040",
-      "kind": "blank",
       "start_line": 61,
       "end_line": 61,
       "raw": "\n"
     },
     {
-      "id": "b000041",
-      "kind": "html",
+      "id": "b000039",
+      "kind": "paragraph",
       "start_line": 62,
       "end_line": 62,
+      "raw": "Blueprint creation date: 2026-09-20. Swift transition date: 2026-09-25. Facts verified in technical documentation, product design hypotheses, and unverified items are distinguished in each document.\n"
+    },
+    {
+      "id": "b000040",
+      "kind": "blank",
+      "start_line": 63,
+      "end_line": 63,
+      "raw": "\n"
+    },
+    {
+      "id": "b000041",
+      "kind": "html",
+      "start_line": 64,
+      "end_line": 64,
       "raw": "<!-- workspace-docs:readme:start -->\n"
     },
     {
       "id": "b000042",
       "kind": "heading",
-      "start_line": 63,
-      "end_line": 63,
+      "start_line": 65,
+      "end_line": 65,
       "raw": "## Documentation entry points\n",
       "level": 2,
       "title": "Documentation entry points"
@@ -426,15 +436,15 @@
     {
       "id": "b000043",
       "kind": "blank",
-      "start_line": 64,
-      "end_line": 64,
+      "start_line": 66,
+      "end_line": 66,
       "raw": "\n"
     },
     {
       "id": "b000044",
       "kind": "list",
-      "start_line": 65,
-      "end_line": 68,
+      "start_line": 67,
+      "end_line": 70,
       "raw": "- Human overview: this English `README.md`.\n- Agent instructions: [AGENT.md](AGENT.md).\n- Human documentation: [documentation index](docs/README.md).\n- Structured agent documentation: [agent index](docs/agent-index.json).\n",
       "items": [
         {
@@ -462,8 +472,8 @@
     {
       "id": "b000045",
       "kind": "html",
-      "start_line": 69,
-      "end_line": 69,
+      "start_line": 71,
+      "end_line": 71,
       "raw": "<!-- workspace-docs:readme:end -->\n"
     }
   ],
@@ -490,7 +500,7 @@
       "level": 2,
       "title": "Core decision",
       "anchor": "core-decision",
-      "start_line": 52
+      "start_line": 54
     },
     {
       "block_id": "b000042",
@@ -498,29 +508,22 @@
       "level": 2,
       "title": "Documentation entry points",
       "anchor": "documentation-entry-points",
-      "start_line": 63
+      "start_line": 65
     }
   ],
   "indexes": {
     "directive_candidates": [
       {
-        "block_id": "b000013",
-        "line": 13,
-        "text": "To provide macOS, Swift   6, Xcode, CMake   3.24 or higher, Ninja, Python   3, and a valid macOS code signing certificate are required. Python Standard libraries are used only to package and test Office documents during build. The deployed app creates files without Python ·Office· LibreOffice installation. Run from the project directory.",
+        "block_id": "b000007",
+        "line": 7,
+        "text": "It is currently a macOS-only utility whose workflow starts with **right-click an empty space in Finder → Alright**. It creates documents or opens a terminal window or tab in that folder. A user-session background service handles Finder requests independently of the settings app. It supports 16 document formats: TXT, Markdown, RTF, PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, JSON, CSV, HTML, SVG, Photoshop PSD, and Illustrator AI. The settings window uses SwiftUI; the Finder adapter and background service use Swift and macOS frameworks. Qt is not required.",
         "basis": "lexical_match",
         "context": "paragraph"
       },
       {
-        "block_id": "b000025",
-        "line": 33,
-        "text": "3. In a direct distribution build, set the macOS accessibility permission required for automatic Finder name editing in `Enable Filename Editing…`. The App Store build does not request this permission.",
-        "basis": "lexical_match",
-        "context": "list"
-      },
-      {
-        "block_id": "b000029",
-        "line": 39,
-        "text": "The only app bundle is `build/bin/Alright.app` and the Finder extension is the internal `Contents/PlugIns/AlrightFinderSync.appex`. Direct distribution uses Developer ID signing and hardened runtime; the Finder extension maintains App Sandbox, while the host uses accessibility permissions for automatic Finder name editing. App Store distribution enables App Sandbox for both bundles and uses Finder selection with manual Return instead of Accessibility APIs. Its signed `.pkg` is created directly from the canonical app and saved in `build/appstore/`. Full disk access and Apple Events automation permissions are not required. Local direct builds omit timestamps and notarization. App Store upload and review are separate from local build, test, and package signature verification. Current behavior and constraints are specified in [document creation](docs/DocumentCreation.md) and [App Store distribution](docs/AppStoreDistribution.md).",
+        "block_id": "b000013",
+        "line": 13,
+        "text": "The build requires macOS, C++23, Swift 6, Xcode, CMake 3.31 or later, Ninja, Python 3, the installed iiSDKCore and iiFileProvider Swift packages, and a valid signing certificate. Python is used for build and test tooling; it is not required by the deployed app.",
         "basis": "lexical_match",
         "context": "paragraph"
       }
@@ -548,18 +551,18 @@
         "line": 35
       },
       {
-        "block_id": "b000029",
-        "label": "document creation",
-        "target": "docs/DocumentCreation.md",
+        "block_id": "b000027",
+        "label": "background operation",
+        "target": "docs/BackgroundOperation.md",
         "kind": "relative",
-        "line": 39
+        "line": 37
       },
       {
-        "block_id": "b000029",
-        "label": "App Store distribution",
-        "target": "docs/AppStoreDistribution.md",
+        "block_id": "b000027",
+        "label": "terminal integration",
+        "target": "docs/TerminalIntegration.md",
         "kind": "relative",
-        "line": 39
+        "line": 37
       },
       {
         "block_id": "b000031",
@@ -591,52 +594,73 @@
       },
       {
         "block_id": "b000031",
+        "label": "Background operation",
+        "target": "docs/BackgroundOperation.md",
+        "kind": "relative",
+        "line": 45
+      },
+      {
+        "block_id": "b000031",
+        "label": "Terminal integration",
+        "target": "docs/TerminalIntegration.md",
+        "kind": "relative",
+        "line": 46
+      },
+      {
+        "block_id": "b000031",
         "label": "Create Office document",
         "target": "docs/OfficeDocuments.md",
         "kind": "relative",
-        "line": 45
+        "line": 47
       },
       {
         "block_id": "b000031",
         "label": "Hello World implementation",
         "target": "docs/HelloWorld.md",
         "kind": "relative",
-        "line": 46
+        "line": 48
       },
       {
         "block_id": "b000031",
         "label": "Single app build",
         "target": "docs/SingleAppBuild.md",
         "kind": "relative",
-        "line": 47
+        "line": 49
       },
       {
         "block_id": "b000031",
         "label": "App Store distribution",
         "target": "docs/AppStoreDistribution.md",
         "kind": "relative",
-        "line": 48
+        "line": 50
+      },
+      {
+        "block_id": "b000037",
+        "label": "global Finder menu",
+        "target": "docs/GlobalFinderMenu.md",
+        "kind": "relative",
+        "line": 57
       },
       {
         "block_id": "b000044",
         "label": "AGENT.md",
         "target": "AGENT.md",
         "kind": "relative",
-        "line": 66
+        "line": 68
       },
       {
         "block_id": "b000044",
         "label": "documentation index",
         "target": "docs/README.md",
         "kind": "relative",
-        "line": 67
+        "line": 69
       },
       {
         "block_id": "b000044",
         "label": "agent index",
         "target": "docs/agent-index.json",
         "kind": "relative",
-        "line": 68
+        "line": 70
       }
     ],
     "tables": []

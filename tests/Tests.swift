@@ -13,7 +13,7 @@ func rejects(_ message: String, _ body: () throws -> Void) throws {
 }
 
 @main struct Tests {
-    @MainActor static func main() throws {
+    @MainActor static func main() async throws {
         let suite = CommandLine.arguments[1]
         let root = URL(fileURLWithPath: CommandLine.arguments[2]).appendingPathComponent(UUID().uuidString)
         try FileManager.default.createDirectory(at: root, withIntermediateDirectories: true)
@@ -24,10 +24,51 @@ func rejects(_ message: String, _ body: () throws -> Void) throws {
         case "Documents": try testDocuments(root, templates: URL(fileURLWithPath: CommandLine.arguments[3]))
         case "Requests": try testRequests(root)
         case "FinderMenu": try testMenu(root)
-        case "AppLifecycle": try testApp(root)
+        case "Worker": try await testWorker()
+        case "Terminal": try await testTerminal(root)
         default: throw AlrightError(message: "Unknown test suite")
         }
         print("PASS \(suite)")
+    }
+
+    /// Records worker activity on the main actor without launching Finder or the app.
+    @MainActor final class WorkerProbe {
+        var active = 0
+        var maxActive = 0
+        var completed = 0
+        var errors: [String] = []
+    }
+
+    /// Checks serial processing, cancellation, and error replies in isolation.
+    @MainActor static func testWorker() async throws {
+        // launchd may provide a relative argv[0], so locate the actual process image.
+        let originalArgument = CommandLine.unsafeArgv[0]
+        let relativeArgument = strdup("relative/AlrightDaemon")!
+        CommandLine.unsafeArgv[0] = relativeArgument
+        defer { CommandLine.unsafeArgv[0] = originalArgument; free(relativeArgument) }
+        let executable = try DocumentWorker.executableURL()
+        try check(executable.path.hasPrefix("/") && executable.lastPathComponent == "AlrightTests",
+                  "worker locates its executable independently of argv[0]")
+        let probe = WorkerProbe()
+        let worker = DocumentWorker(operation: { url in
+            probe.active += 1
+            probe.maxActive = max(probe.maxActive, probe.active)
+            defer { probe.active -= 1 }
+            try await Task.sleep(for: .milliseconds(20))
+            if url.host == "cancel" { throw DocumentServiceError.accessCancelled }
+            if url.host == "error" { throw AlrightError(message: "expected failure") }
+        })
+        for name in ["first", "second", "cancel", "error"] {
+            worker.createDocument(URL(string: "alright://" + name)!) { error in
+                Task { @MainActor in
+                    probe.completed += 1
+                    if let error { probe.errors.append(error) }
+                }
+            }
+        }
+        for _ in 0..<100 where probe.completed < 4 { try await Task.sleep(for: .milliseconds(10)) }
+        try check(probe.completed == 4 && probe.maxActive == 1, "worker serializes requests")
+        try check(probe.errors == ["expected failure"], "worker replies preserve errors and ignore cancellation")
     }
     static func testResourceLayout(_ root: URL) throws {
         let components = root.standardizedFileURL.pathComponents
@@ -182,18 +223,109 @@ func rejects(_ message: String, _ body: () throws -> Void) throws {
         try store.remove(id: "nested")
         try rejects("revoked grant") { _ = try DocumentService(store: store).create(requestURL: revoked) }
         try check(store.folders.count == 1, "persistent removal")
+        try testGlobalRequests(root)
+    }
+
+    /// Exercises global requests independently of Finder and of the host's sandbox.
+    static func testGlobalRequests(_ root: URL) throws {
+        let group = root.appendingPathComponent("global-group")
+        let target = root.appendingPathComponent("global-target")
+        try FileManager.default.createDirectory(at: group, withIntermediateDirectories: true)
+        try FileManager.default.createDirectory(at: target, withIntermediateDirectories: true)
+        let store = FolderStore(directory: group)
+
+        let snapshot = try store.claim(store.enqueue(path: target.path, kind: .markdown))
+        try check(snapshot.version == 4 && snapshot.folderID == nil && snapshot.documentKind == .markdown,
+                  "global request round trip without a registered folder")
+        store.finish(snapshot)
+
+        var prompted = false
+        let direct = try DocumentService(store: store, requiresFolderAccess: false).create(requestURL: store.enqueue(path: target.path)) { _ in
+            prompted = true
+            return nil
+        }
+        try check(!prompted && direct.deletingLastPathComponent().path == target.path,
+                  "direct host creates in an unregistered directory without prompting")
+        try check(FileManager.default.fileExists(atPath: direct.path), "global request creates the document")
+
+        let sandbox = DocumentService(store: store, requiresFolderAccess: true)
+        let cancelled = try store.enqueue(path: target.path)
+        var cancellationObserved = false
+        do {
+            _ = try sandbox.create(requestURL: cancelled) { _ in nil }
+        } catch DocumentServiceError.accessCancelled {
+            cancellationObserved = true
+        }
+        try check(cancellationObserved, "cancelling folder access cancels creation")
+        try rejects("replay after cancelled access") { _ = try sandbox.create(requestURL: cancelled) }
+
+        let unrelated = GrantedFolder(id: "unrelated", path: group.path, bookmark: Data(), device: 0, inode: 0)
+        try rejects("authorization for an unrelated directory") {
+            _ = try sandbox.create(requestURL: store.enqueue(path: target.path)) { _ in unrelated }
+        }
+        var accessRequests = 0
+        let first = try sandbox.create(requestURL: store.enqueue(path: target.path)) { requested in
+            accessRequests += 1
+            try check(requested.path == target.resolvingSymlinksInPath().path, "picker receives the target directory")
+            return try store.add(requested)
+        }
+        let second = try sandbox.create(requestURL: store.enqueue(path: target.path)) { _ in
+            accessRequests += 1
+            return nil
+        }
+        try check(accessRequests == 1 && first != second, "saved folder grant is reused for later global requests")
+
+        let staleTarget = root.appendingPathComponent("stale-target")
+        try FileManager.default.createDirectory(at: staleTarget, withIntermediateDirectories: true)
+        let stale = GrantedFolder(id: "stale", path: staleTarget.resolvingSymlinksInPath().path,
+                                  bookmark: Data([0]), device: 0, inode: 0)
+        try store.save(store.folders + [stale])
+        let legacyStale = try store.enqueue(path: stale.path, folderID: stale.id)
+        _ = try sandbox.create(requestURL: store.enqueue(path: staleTarget.path)) { requested in
+            accessRequests += 1
+            return try store.add(requested, refresh: true)
+        }
+        try check(accessRequests == 2 && store.folder(containing: stale.path)?.id != stale.id,
+                  "a stale grant can be replaced during a global request")
+        try rejects("replaced grant rejects an outstanding legacy request") {
+            _ = try sandbox.create(requestURL: legacyStale)
+        }
+
+        let parent = root.appendingPathComponent("authorized-parent")
+        let nested = parent.appendingPathComponent("nested")
+        try FileManager.default.createDirectory(at: nested, withIntermediateDirectories: true)
+        let nestedFile = try sandbox.create(requestURL: store.enqueue(path: nested.path)) { _ in
+            try store.add(parent)
+        }
+        try check(nestedFile.deletingLastPathComponent().path == nested.path, "a selected parent authorizes its target descendant")
+
+        for path in ["relative/folder", target.path + "/../escape", target.path + "/./child", target.path + "\0x"] {
+            let invalid = try store.enqueue(path: path)
+            try rejects("unsafe global request path") { _ = try store.claim(invalid) }
+        }
+        let missingAccess = try store.enqueue(path: root.appendingPathComponent("another-target").path)
+        try rejects("sandbox request without a folder authorization callback") { _ = try sandbox.create(requestURL: missingAccess) }
     }
     @MainActor static func testMenu(_ root: URL) throws {
         _ = NSApplication.shared
         let store = try store(root)
         let extensionInstance = AlrightFinderSync(store: store)
+        let volume = URL(fileURLWithPath: "/Volumes/External", isDirectory: true)
+        let networkVolume = URL(fileURLWithPath: "/Volumes/Network Share", isDirectory: true)
+        let roots = AlrightFinderSync.monitoredDirectories(mountedVolumes: [volume, volume, networkVolume, URL(string: "https://example.com/")!])
+        try check(roots == Set([URL(fileURLWithPath: "/", isDirectory: true), volume, networkVolume]),
+                  "root and mounted local or network volumes are monitored once")
+        try check(AlrightFinderSync.monitoredDirectories(mountedVolumes: [volume]) == Set([URL(fileURLWithPath: "/", isDirectory: true), volume]),
+                  "unmounted volumes are removed on refresh")
         try check(extensionInstance.menu(directory: root, kind: .contextualMenuForItems) == nil, "no item menu")
         try check(extensionInstance.menu(directory: nil, kind: .contextualMenuForContainer) == nil, "no missing target")
-        try check(extensionInstance.menu(directory: root.appendingPathExtension("outside"), kind: .contextualMenuForContainer) == nil, "no unregistered target")
+        try check(extensionInstance.menu(directory: URL(string: "https://example.com/"), kind: .contextualMenuForContainer) == nil, "no non-file target")
+        try check(extensionInstance.menu(directory: root.appendingPathExtension("outside"), kind: .contextualMenuForContainer) != nil, "unregistered directory has the global menu")
         let menu = extensionInstance.menu(directory: root, kind: .contextualMenuForContainer)!
         try check(menu.items.count == 1 && menu.items[0].title == "Alright", "single branded submenu")
         let children = menu.items[0].submenu!.items.filter { !$0.isSeparatorItem }
-        try check(children.map(\.title) == DocumentKind.allCases.map(\.menuTitle), "all document kinds in order")
+        try check(children.map(\.title) == DocumentKind.allCases.map(\.menuTitle) +
+                  ["New Terminal Window Here", "New Terminal Tab Here"], "document and terminal menu actions")
         let first = children[0]
         let psd = children.first { $0.title == DocumentKind.photoshop.menuTitle }!
         let ai = children.first { $0.title == DocumentKind.illustrator.menuTitle }!
@@ -208,6 +340,12 @@ func rejects(_ message: String, _ body: () throws -> Void) throws {
             forwarded.tag = item.tag
             let snapshot = extensionInstance.consume(forwarded)
             try check(snapshot?.path == root.path && snapshot?.kind == expected, "format and path survive Finder forwarding")
+        }
+        for (item, mode) in [(children[children.count - 2], TerminalMode.window), (children[children.count - 1], .tab)] {
+            let forwarded = NSMenuItem()
+            forwarded.tag = item.tag
+            let snapshot = extensionInstance.consume(forwarded)
+            try check(snapshot?.path == root.path && snapshot?.action == .terminal(mode), "terminal target survives Finder forwarding")
         }
         for item in [menu.items[0]] + children {
             try check(item.image?.isTemplate == true, "template symbol available for " + item.title)
@@ -244,39 +382,5 @@ func rejects(_ message: String, _ body: () throws -> Void) throws {
                 try check(visiblePixels > 4, "nonempty SF Symbol " + name)
             }
         }
-    }
-    @MainActor static func testApp(_ root: URL) throws {
-        let app = NSApplication.shared
-        let delegate = AppDelegate(store: try store(root))
-        app.delegate = delegate
-        delegate.applicationDidFinishLaunching(Notification(name: NSApplication.didFinishLaunchingNotification))
-        let window = delegate.window!
-        try check(window.title == "Alright" && window.isVisible, "visible native host")
-        func descendants(_ view: NSView) -> [NSView] {
-            [view] + view.subviews.flatMap { descendants($0) }
-        }
-        let views = descendants(window.contentView!)
-        let filenameButtons = views.compactMap { $0 as? NSButton }.filter { $0.title == "Enable Filename Editing…" }
-        let text = views.compactMap { $0 as? NSTextField }.map(\.stringValue)
-        if BuildConfiguration.appStore {
-            try check(filenameButtons.isEmpty, "App Store setup does not request Accessibility")
-            let expectedStatus = FIFinderSyncController.isExtensionEnabled ? "Finder extension is enabled" : "Enable Alright in Finder Extension Settings"
-            try check(text.contains(expectedStatus), "App Store readiness depends only on the Finder extension")
-            try check(!text.contains { $0.contains("Enable Filename Editing") }, "App Store status has no Accessibility gate")
-            try check(text.contains { $0.contains("press Return") }, "App Store explains manual Finder naming")
-        } else {
-            try check(filenameButtons.count == 1, "direct distribution retains automatic filename editing setup")
-        }
-        try check(!delegate.applicationShouldTerminateAfterLastWindowClosed(app), "last window lifetime")
-        window.setContentSize(NSSize(width: 680, height: 500))
-        let frame = window.frame
-        window.close()
-        _ = delegate.applicationShouldHandleReopen(app, hasVisibleWindows: false)
-        try check(delegate.window === window && window.isVisible && window.frame == frame, "reopen same window and frame")
-        delegate.showMainWindow(nil)
-        try check(app.windows.filter { $0.title == "Alright" }.count == 1, "one host window")
-        try check(app.mainMenu!.items[0].submenu!.items.contains { $0.keyEquivalent == "q" && $0.action == #selector(NSApplication.terminate(_:)) }, "standard Quit")
-        for name in Symbols.all { try check(Symbols.image(name, description: name) != nil, "SF Symbol \(name)") }
-        window.close()
     }
 }

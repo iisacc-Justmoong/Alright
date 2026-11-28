@@ -66,6 +66,18 @@ def png_pixels(path):
 
 
 class BundleTests(unittest.TestCase):
+    def test_store_release_identifiers(self):
+        """Ensure the release build and Finder extension identify the intended store update."""
+        app = BUILD / 'bin/Alright.app/Contents'
+        for name, contents in (
+            ('host', app),
+            ('Finder extension', app / 'PlugIns/AlrightFinderSync.appex/Contents'),
+        ):
+            with self.subTest(bundle=name), (contents / 'Info.plist').open('rb') as stream:
+                info = plistlib.load(stream)
+                self.assertEqual(info['CFBundleShortVersionString'], '0.6.2')
+                self.assertEqual(info['CFBundleVersion'], '10')
+
     def test_app_icon_master_and_representations(self):
         master = BUILD.parent / 'resources/AppIcon/Alright.png'
         width, height, channels, pixels = png_pixels(master)
@@ -127,7 +139,11 @@ class BundleTests(unittest.TestCase):
         dependencies = subprocess.check_output(['/usr/bin/otool', '-L', str(executable)], text=True)
         for line in dependencies.splitlines()[1:]:
             dependency = line.strip().split(' (', 1)[0]
-            self.assertTrue(dependency.startswith(('/System/Library/', '/usr/lib/')), dependency)
+            if dependency.startswith(('/System/Library/', '/usr/lib/')):
+                continue
+            self.assertTrue(dependency.startswith('@loader_path/../Frameworks/'), dependency)
+            self.assertTrue((app / 'Contents/Frameworks' / Path(dependency).name).is_file(), dependency)
+            self.assertNotIn('Qt', dependency)
         subprocess.run(['/usr/bin/codesign', '--verify', '--strict', str(app)], check=True)
         extension = app / 'Contents/PlugIns/AlrightFinderSync.appex'
         with (extension / 'Contents/Info.plist').open('rb') as stream:
@@ -141,15 +157,18 @@ class BundleTests(unittest.TestCase):
         self.assertIs(plugin.get('LSUIElement'), True,
                       'The Finder Sync extension must declare LSUIElement as a boolean true for App Store validation.')
         subprocess.run(['/usr/bin/codesign', '--verify', '--strict', str(extension)], check=True)
-        for binary in (executable, extension / 'Contents/MacOS/AlrightFinderSync'):
+        daemon = app / 'Contents/MacOS/AlrightDaemon'
+        for binary in (executable, daemon, extension / 'Contents/MacOS/AlrightFinderSync'):
             build = subprocess.check_output(['/usr/bin/xcrun', 'vtool', '-show-build', str(binary)], text=True)
             self.assertIn('minos 14.0', build)
-            symbols = subprocess.check_output(['/usr/bin/nm', str(binary)], text=True)
-            self.assertIn('_swift_', symbols)
-            self.assertEqual([p.name for p in binary.parent.iterdir()], [binary.name])
+        for binary in (daemon, extension / 'Contents/MacOS/AlrightFinderSync'):
+            self.assertIn('_swift_', subprocess.check_output(['/usr/bin/nm', str(binary)], text=True))
+        self.assertEqual({p.name for p in executable.parent.iterdir()}, {'Alright', 'AlrightDaemon'})
+        self.assertEqual([p.name for p in (extension / 'Contents/MacOS').iterdir()], ['AlrightFinderSync'])
+        subprocess.run(['/usr/bin/codesign', '--verify', '--strict', str(daemon)], check=True)
         groups = []
         teams = []
-        for bundle in (app, extension):
+        for bundle in (app, extension, daemon):
             raw = subprocess.check_output(['/usr/bin/codesign', '-d', '--entitlements', ':-', str(bundle)], stderr=subprocess.DEVNULL)
             entitlements = plistlib.loads(raw)
             self.assertEqual(entitlements.get('com.apple.security.app-sandbox', False), app_store or bundle == extension)
@@ -161,7 +180,8 @@ class BundleTests(unittest.TestCase):
                                                       'Authority=3rd Party Mac Developer Application:'))
                                     for line in signature.splitlines()))
         self.assertEqual(groups[0], groups[1])
-        self.assertEqual(teams, [CACHE['ALRIGHT_TEAM_ID:STRING']] * 2)
+        self.assertEqual(groups[0], groups[2])
+        self.assertEqual(teams, [CACHE['ALRIGHT_TEAM_ID:STRING']] * 3)
         self.assertEqual(groups[0], [f'{teams[0]}.com.iisacc.Alright'])
 
 

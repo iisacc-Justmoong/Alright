@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "docs/SingleAppBuild.md",
-    "sha256": "a38d6d0f7afd2b3f19d898861ecc3c79b604562b35463b63b8cb9faebc54e781",
-    "bytes": 6727,
+    "sha256": "b5a135a500b5bde29290a52fe659c92fa2e1b0202b852defca592e378bc5c82e",
+    "bytes": 6818,
     "line_count": 38,
     "encoding": "utf-8",
     "language": "ko"
@@ -71,7 +71,7 @@
       "kind": "paragraph",
       "start_line": 7,
       "end_line": 7,
-      "raw": "Swift 6 소스는 CMake의 Ninja 생성기로 빌드한다. macOS 시스템 프레임워크와 시스템 Swift 런타임만 동적으로 참조한다. 최소 OS는 Swift 컴파일 타깃과 Info.plist 모두 macOS 14.0으로 지정한다. Finder 확장은 canonical 앱의 `Contents/PlugIns/AlrightFinderSync.appex`에 직접 빌드한다. `AlrightBundle` 기본 빌드 타깃이 확장 → 호스트 순서로 같은 팀의 앱 인증서를 사용하여 서명한다.\n"
+      "raw": "C++23·Objective-C++·Swift 6 소스는 CMake의 Ninja 생성기로 빌드한다. 설정 화면은 SwiftUI로 렌더링하고 Objective-C++ 경계를 통해 기존 iiSDK 설정 뷰모델과 연결한다. 필요한 iiSDK 관찰 라이브러리는 `Contents/Frameworks`에 포함하고 같은 팀으로 서명한다. 최소 OS는 각 실행 파일과 Info.plist에서 macOS 14.0이다. Finder 확장은 `Contents/PlugIns/AlrightFinderSync.appex`, 백그라운드 서비스는 `Contents/MacOS/`에 둔다. 앱 실행 파일이 창 없는 서비스 제어 명령도 제공한다. `AlrightBundle`이 라이브러리·도우미·확장·앱 순으로 서명한다.\n"
     },
     {
       "id": "b000008",
@@ -85,7 +85,7 @@
       "kind": "paragraph",
       "start_line": 9,
       "end_line": 9,
-      "raw": "`ALRIGHT_APP_STORE=OFF`인 직접 배포 모드는 Developer ID Application 서명을 사용한다. Finder 확장은 Sandbox를 유지하고 호스트는 접근성 권한으로 Finder 이름 편집을 자동으로 시작한다. 로컬 개발 단계의 서명은 공증 완료를 뜻하지 않는다. `ALRIGHT_APP_STORE=ON`인 App Store 모드는 Apple Distribution 서명과 양쪽 번들의 Sandbox를 요구하며 접근성 설정·권한 요청·AX 이름 편집 경로를 사용하지 않는다. 생성한 파일을 `NSWorkspace.activateFileViewerSelecting`으로 Finder에서 선택하고 Return으로 이름을 편집하도록 안내한다. 모드별 값은 CMake가 생성한 `BuildConfiguration.appStore`로 전달한다.\n"
+      "raw": "`ALRIGHT_APP_STORE=OFF`인 직접 배포 모드는 Developer ID Application 서명을 사용한다. Finder 확장은 Sandbox를 유지하고 백그라운드 서비스에 접근성 권한이 있으면 Finder 이름 편집을 시작한다. 권한이 없으면 생성 파일을 선택한다. 로컬 개발 단계의 서명은 공증 완료를 뜻하지 않는다. `ALRIGHT_APP_STORE=ON`인 App Store 모드는 Apple Distribution 서명과 앱·확장·도우미의 Sandbox를 요구하며 생성 파일을 Finder에서 선택한다. 모드별 값은 CMake가 생성한 `BuildConfiguration.appStore`로 전달한다.\n"
     },
     {
       "id": "b000010",
@@ -127,7 +127,7 @@
       "kind": "paragraph",
       "start_line": 15,
       "end_line": 15,
-      "raw": "CTest의 `Alright.Bundle`이 `.app` 개수, 번들 식별자, 시스템 라이브러리 의존성, 호스트·확장 서명, `CMakeCache.txt`의 `ALRIGHT_APP_STORE`에 따른 호스트 Sandbox와 확장의 Sandbox, 양쪽 서명 팀·동일 App Group, App Store 모드의 Apple Distribution 서명, ICNS 해상도, Mach-O 최소 OS·Swift 심볼, 번들 실행 폴더의 불필요한 산출물 부재를 검사한다. `Alright.AppLifecycle`은 직접 배포 모드의 이름 편집 설정 버튼 유지, App Store 모드의 해당 버튼 부재·접근성에 의존하지 않는 준비 상태·수동 Return 안내와 기존 단일 창 수명주기를 검사한다.\n"
+      "raw": "CTest의 `Alright.Bundle`은 단일 앱, 번들 내부 SDK 의존성, 앱·확장·도우미 서명과 App Group, Sandbox, ICNS와 최소 OS를 검사한다. `Alright.BackgroundBundle`은 두 LaunchAgent와 서비스 실행 파일, SwiftUI 컨트롤과 번들 아이콘의 연결을 검사한다. `Alright.Settings`, `Alright.SettingsBridge`, `Alright.SettingsPresentation`은 운영체제 등록을 모의하여 로그인 설정과 거부 후 복구가 각 경계를 거쳐 전달되는지를, `Alright.Worker`는 실제 앱을 띄우지 않고 요청 직렬화와 응답을 검사한다. `Alright.Terminal`은 선택한 앱의 서비스 판별, 요청과 pasteboard 경로를 실제 터미널 실행 없이 검증한다.\n"
     },
     {
       "id": "b000016",
@@ -169,7 +169,7 @@
       "kind": "paragraph",
       "start_line": 21,
       "end_line": 21,
-      "raw": "도구와 테스트는 일반 실행 파일이다. Swift 모듈은 `build/modules/`, 디버그 심볼은 `build/symbols/`, 컴파일 의존성 파일은 `build/CMakeFiles/`에 둔다. Swift 드라이버가 Release 링크 시 번들의 `Contents/MacOS/`에 생성하는 `Alright.d`와 `AlrightFinderSync.d`도 서명 전에 `build/CMakeFiles/*swift-link.d`로 이동한다. 실행 파일 디렉터리에 `.d`나 `.dSYM`이 남으면 `Alright.Bundle`이 실패한다.\n"
+      "raw": "도구와 테스트는 일반 실행 파일이다. Swift 모듈은 `build/modules/`, 디버그 심볼은 `build/symbols/`, 컴파일 의존성 파일은 `build/CMakeFiles/`에 둔다. Swift 드라이버가 서비스와 확장 옆에 만드는 의존성 파일도 서명 전에 `build/CMakeFiles/*swift-link.d`로 이동한다. 실행 파일 디렉터리에 불필요한 산출물이 남으면 `Alright.Bundle`이 실패한다.\n"
     },
     {
       "id": "b000022",
@@ -298,7 +298,7 @@
       {
         "block_id": "b000009",
         "line": 9,
-        "text": "`ALRIGHT_APP_STORE=OFF`인 직접 배포 모드는 Developer ID Application 서명을 사용한다. Finder 확장은 Sandbox를 유지하고 호스트는 접근성 권한으로 Finder 이름 편집을 자동으로 시작한다. 로컬 개발 단계의 서명은 공증 완료를 뜻하지 않는다. `ALRIGHT_APP_STORE=ON`인 App Store 모드는 Apple Distribution 서명과 양쪽 번들의 Sandbox를 요구하며 접근성 설정·권한 요청·AX 이름 편집 경로를 사용하지 않는다. 생성한 파일을 `NSWorkspace.activateFileViewerSelecting`으로 Finder에서 선택하고 Return으로 이름을 편집하도록 안내한다. 모드별 값은 CMake가 생성한 `BuildConfiguration.appStore`로 전달한다.",
+        "text": "`ALRIGHT_APP_STORE=OFF`인 직접 배포 모드는 Developer ID Application 서명을 사용한다. Finder 확장은 Sandbox를 유지하고 백그라운드 서비스에 접근성 권한이 있으면 Finder 이름 편집을 시작한다. 권한이 없으면 생성 파일을 선택한다. 로컬 개발 단계의 서명은 공증 완료를 뜻하지 않는다. `ALRIGHT_APP_STORE=ON`인 App Store 모드는 Apple Distribution 서명과 앱·확장·도우미의 Sandbox를 요구하며 생성 파일을 Finder에서 선택한다. 모드별 값은 CMake가 생성한 `BuildConfiguration.appStore`로 전달한다.",
         "basis": "lexical_match",
         "context": "paragraph"
       },

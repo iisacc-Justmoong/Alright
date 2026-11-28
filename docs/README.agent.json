@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/README.md",
-    "sha256": "1fc94623fce9781ee03f5fbac82442ab9421562891df33751f7c062bc97ac9a2",
-    "bytes": 1731,
-    "line_count": 22,
+    "sha256": "ea8a38e2abb4153349a3578a887b6e8e3c22a57a037d78b851dceac00e7a30d6",
+    "bytes": 2082,
+    "line_count": 25,
     "encoding": "utf-8",
     "language": "en"
   },
@@ -77,24 +77,29 @@
     },
     {
       "id": "b000008",
-      "start_line": 8,
-      "end_line": 21,
-      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)\n- Document: [`docs/AppStoreDistribution.md`](AppStoreDistribution.md); Agent JSON: [JSON](AppStoreDistribution.agent.json)\n- Document: [`docs/BLUEPRINT.md`](BLUEPRINT.md); Agent JSON: [JSON](BLUEPRINT.agent.json)\n- Document: [`docs/DELIVERY.md`](DELIVERY.md); Agent JSON: [JSON](DELIVERY.agent.json)\n- Document: [`docs/DocumentCreation.md`](DocumentCreation.md); Agent JSON: [JSON](DocumentCreation.agent.json)\n- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)\n- Document: [`docs/FinderNewText.md`](FinderNewText.md); Agent JSON: [JSON](FinderNewText.agent.json)\n- Document: [`docs/HelloWorld.md`](HelloWorld.md); Agent JSON: [JSON](HelloWorld.agent.json)\n- Document: [`docs/OfficeDocuments.md`](OfficeDocuments.md); Agent JSON: [JSON](OfficeDocuments.agent.json)\n- Document: [`docs/SingleAppBuild.md`](SingleAppBuild.md); Agent JSON: [JSON](SingleAppBuild.agent.json)\n- Document: [`docs/TestFlightProfiles.md`](TestFlightProfiles.md); Agent JSON: [JSON](TestFlightProfiles.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n- Document: [`resources/AppIcon/README.md`](../resources/AppIcon/README.md); Agent JSON: [JSON](mirrors/resources/AppIcon/README.agent.json)\n",
       "kind": "list",
+      "start_line": 8,
+      "end_line": 24,
+      "raw": "- Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)\n- Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)\n- Document: [`docs/AppStoreDistribution.md`](AppStoreDistribution.md); Agent JSON: [JSON](AppStoreDistribution.agent.json)\n- Document: [`docs/BackgroundOperation.md`](BackgroundOperation.md); Agent JSON: [JSON](BackgroundOperation.agent.json)\n- Document: [`docs/BLUEPRINT.md`](BLUEPRINT.md); Agent JSON: [JSON](BLUEPRINT.agent.json)\n- Document: [`docs/DELIVERY.md`](DELIVERY.md); Agent JSON: [JSON](DELIVERY.agent.json)\n- Document: [`docs/DocumentCreation.md`](DocumentCreation.md); Agent JSON: [JSON](DocumentCreation.agent.json)\n- Document: [`docs/FILE_PROVIDER.md`](FILE_PROVIDER.md); Agent JSON: [JSON](FILE_PROVIDER.agent.json)\n- Document: [`docs/FinderNewText.md`](FinderNewText.md); Agent JSON: [JSON](FinderNewText.agent.json)\n- Document: [`docs/GlobalFinderMenu.md`](GlobalFinderMenu.md); Agent JSON: [JSON](GlobalFinderMenu.agent.json)\n- Document: [`docs/HelloWorld.md`](HelloWorld.md); Agent JSON: [JSON](HelloWorld.agent.json)\n- Document: [`docs/OfficeDocuments.md`](OfficeDocuments.md); Agent JSON: [JSON](OfficeDocuments.agent.json)\n- Document: [`docs/SingleAppBuild.md`](SingleAppBuild.md); Agent JSON: [JSON](SingleAppBuild.agent.json)\n- Document: [`docs/TerminalIntegration.md`](TerminalIntegration.md); Agent JSON: [JSON](TerminalIntegration.agent.json)\n- Document: [`docs/TestFlightProfiles.md`](TestFlightProfiles.md); Agent JSON: [JSON](TestFlightProfiles.agent.json)\n- Document: [`docs/documentation-structure.md`](documentation-structure.md); Agent JSON: [JSON](documentation-structure.agent.json)\n- Document: [`resources/AppIcon/README.md`](../resources/AppIcon/README.md); Agent JSON: [JSON](Mirrors/Resources/AppIcon/README.agent.json)\n",
       "items": [
         {
           "marker": "-",
-          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](entrypoints/AGENT.agent.json)",
+          "text": "Document: [`AGENT.md`](../AGENT.md); Agent JSON: [JSON](Entrypoints/AGENT.agent.json)",
           "checked": null
         },
         {
           "marker": "-",
-          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](entrypoints/README.agent.json)",
+          "text": "Document: [`README.md`](../README.md); Agent JSON: [JSON](Entrypoints/README.agent.json)",
           "checked": null
         },
         {
           "marker": "-",
           "text": "Document: [`docs/AppStoreDistribution.md`](AppStoreDistribution.md); Agent JSON: [JSON](AppStoreDistribution.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
+          "text": "Document: [`docs/BackgroundOperation.md`](BackgroundOperation.md); Agent JSON: [JSON](BackgroundOperation.agent.json)",
           "checked": null
         },
         {
@@ -124,6 +129,11 @@
         },
         {
           "marker": "-",
+          "text": "Document: [`docs/GlobalFinderMenu.md`](GlobalFinderMenu.md); Agent JSON: [JSON](GlobalFinderMenu.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
           "text": "Document: [`docs/HelloWorld.md`](HelloWorld.md); Agent JSON: [JSON](HelloWorld.agent.json)",
           "checked": null
         },
@@ -139,6 +149,11 @@
         },
         {
           "marker": "-",
+          "text": "Document: [`docs/TerminalIntegration.md`](TerminalIntegration.md); Agent JSON: [JSON](TerminalIntegration.agent.json)",
+          "checked": null
+        },
+        {
+          "marker": "-",
           "text": "Document: [`docs/TestFlightProfiles.md`](TestFlightProfiles.md); Agent JSON: [JSON](TestFlightProfiles.agent.json)",
           "checked": null
         },
@@ -149,7 +164,7 @@
         },
         {
           "marker": "-",
-          "text": "Document: [`resources/AppIcon/README.md`](../resources/AppIcon/README.md); Agent JSON: [JSON](mirrors/resources/AppIcon/README.agent.json)",
+          "text": "Document: [`resources/AppIcon/README.md`](../resources/AppIcon/README.md); Agent JSON: [JSON](Mirrors/Resources/AppIcon/README.agent.json)",
           "checked": null
         }
       ]
@@ -157,8 +172,8 @@
     {
       "id": "b000009",
       "kind": "html",
-      "start_line": 22,
-      "end_line": 22,
+      "start_line": 25,
+      "end_line": 25,
       "raw": "<!-- workspace-docs:document-map:end -->\n"
     }
   ],
@@ -194,7 +209,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/AGENT.agent.json",
+        "target": "Entrypoints/AGENT.agent.json",
         "kind": "relative",
         "line": 8
       },
@@ -208,7 +223,7 @@
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "entrypoints/README.agent.json",
+        "target": "Entrypoints/README.agent.json",
         "kind": "relative",
         "line": 9
       },
@@ -228,157 +243,199 @@
       },
       {
         "block_id": "b000008",
+        "label": "`docs/BackgroundOperation.md`",
+        "target": "BackgroundOperation.md",
+        "kind": "relative",
+        "line": 11
+      },
+      {
+        "block_id": "b000008",
+        "label": "JSON",
+        "target": "BackgroundOperation.agent.json",
+        "kind": "relative",
+        "line": 11
+      },
+      {
+        "block_id": "b000008",
         "label": "`docs/BLUEPRINT.md`",
         "target": "BLUEPRINT.md",
         "kind": "relative",
-        "line": 11
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "BLUEPRINT.agent.json",
         "kind": "relative",
-        "line": 11
+        "line": 12
       },
       {
         "block_id": "b000008",
         "label": "`docs/DELIVERY.md`",
         "target": "DELIVERY.md",
         "kind": "relative",
-        "line": 12
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "DELIVERY.agent.json",
         "kind": "relative",
-        "line": 12
+        "line": 13
       },
       {
         "block_id": "b000008",
         "label": "`docs/DocumentCreation.md`",
         "target": "DocumentCreation.md",
         "kind": "relative",
-        "line": 13
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "DocumentCreation.agent.json",
         "kind": "relative",
-        "line": 13
+        "line": 14
       },
       {
         "block_id": "b000008",
         "label": "`docs/FILE_PROVIDER.md`",
         "target": "FILE_PROVIDER.md",
         "kind": "relative",
-        "line": 14
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "FILE_PROVIDER.agent.json",
         "kind": "relative",
-        "line": 14
+        "line": 15
       },
       {
         "block_id": "b000008",
         "label": "`docs/FinderNewText.md`",
         "target": "FinderNewText.md",
         "kind": "relative",
-        "line": 15
+        "line": 16
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "FinderNewText.agent.json",
         "kind": "relative",
-        "line": 15
+        "line": 16
+      },
+      {
+        "block_id": "b000008",
+        "label": "`docs/GlobalFinderMenu.md`",
+        "target": "GlobalFinderMenu.md",
+        "kind": "relative",
+        "line": 17
+      },
+      {
+        "block_id": "b000008",
+        "label": "JSON",
+        "target": "GlobalFinderMenu.agent.json",
+        "kind": "relative",
+        "line": 17
       },
       {
         "block_id": "b000008",
         "label": "`docs/HelloWorld.md`",
         "target": "HelloWorld.md",
         "kind": "relative",
-        "line": 16
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "HelloWorld.agent.json",
         "kind": "relative",
-        "line": 16
+        "line": 18
       },
       {
         "block_id": "b000008",
         "label": "`docs/OfficeDocuments.md`",
         "target": "OfficeDocuments.md",
         "kind": "relative",
-        "line": 17
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "OfficeDocuments.agent.json",
         "kind": "relative",
-        "line": 17
+        "line": 19
       },
       {
         "block_id": "b000008",
         "label": "`docs/SingleAppBuild.md`",
         "target": "SingleAppBuild.md",
         "kind": "relative",
-        "line": 18
+        "line": 20
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "SingleAppBuild.agent.json",
         "kind": "relative",
-        "line": 18
+        "line": 20
+      },
+      {
+        "block_id": "b000008",
+        "label": "`docs/TerminalIntegration.md`",
+        "target": "TerminalIntegration.md",
+        "kind": "relative",
+        "line": 21
+      },
+      {
+        "block_id": "b000008",
+        "label": "JSON",
+        "target": "TerminalIntegration.agent.json",
+        "kind": "relative",
+        "line": 21
       },
       {
         "block_id": "b000008",
         "label": "`docs/TestFlightProfiles.md`",
         "target": "TestFlightProfiles.md",
         "kind": "relative",
-        "line": 19
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "TestFlightProfiles.agent.json",
         "kind": "relative",
-        "line": 19
+        "line": 22
       },
       {
         "block_id": "b000008",
         "label": "`docs/documentation-structure.md`",
         "target": "documentation-structure.md",
         "kind": "relative",
-        "line": 20
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "JSON",
         "target": "documentation-structure.agent.json",
         "kind": "relative",
-        "line": 20
+        "line": 23
       },
       {
         "block_id": "b000008",
         "label": "`resources/AppIcon/README.md`",
         "target": "../resources/AppIcon/README.md",
         "kind": "relative",
-        "line": 21
+        "line": 24
       },
       {
         "block_id": "b000008",
         "label": "JSON",
-        "target": "mirrors/resources/AppIcon/README.agent.json",
+        "target": "Mirrors/Resources/AppIcon/README.agent.json",
         "kind": "relative",
-        "line": 21
+        "line": 24
       }
     ],
     "tables": []

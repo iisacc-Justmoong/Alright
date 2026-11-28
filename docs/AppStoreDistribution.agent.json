@@ -10,9 +10,9 @@
   },
   "source": {
     "path": "docs/AppStoreDistribution.md",
-    "sha256": "0ddd78e101a657420e5a86a101cb8826d933644563ea27c1981acc0faa4b5bb1",
-    "bytes": 40236,
-    "line_count": 209,
+    "sha256": "9ce225b45d0f05f7a6d5f64fc410878a4a7b515ccf5088aeb641609516841286",
+    "bytes": 42233,
+    "line_count": 219,
     "encoding": "utf-8",
     "language": "ko"
   },
@@ -43,7 +43,7 @@
       "kind": "quote",
       "start_line": 3,
       "end_line": 3,
-      "raw": "> 최종 상태 확인(2026-10-23, Asia/Seoul): ASC 실화면에서 스토어 이름 **Alright - New File**, 기존 빌드 `0.6.1 (9)`, 제출과 항목 모두 **Waiting for Review**를 다시 확인했다. 재제출 시각은 **2026-10-21 06:13 Asia/Seoul**이다. 2026-10-20 심사의 5.2.5 반려 사유는 앱 이름의 `Finder` 표현이었다. 현재 제출 메타데이터는 `resources/Appstore/metadata-en-US.json`, 최초 수정·재제출 기록은 `resources/.recovery/build-history-20261030/verification/review-metadata-20261021/result.json`, 최신 확인 기록은 `resources/.recovery/build-history-20261030/verification/review-metadata-20261023/result.json`을 따른다. 기존 pkg는 `resources/.recovery/build-history-20261030/appstore/Alright-0.6.1-9-macOS-AppStore.pkg`이며 가격·판매·자동 출시 설정을 변경하지 않았다. 아래 빌드 7·8의 dist/ 기록과 10월 15일 최초 제출 기록은 과거 이력이다.\n"
+      "raw": "> 최종 상태 확인(2026-11-24, Asia/Seoul): 스토어 공개 버전은 `0.6.1 (9)`이며, `0.6.2 (10)`은 업로드와 Apple 서버 처리를 마치고 [App Review에서 심사 대기 중](https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/39302160-1782-4c97-8a4b-00205a6a0f67)이다. 공개 스토어 조회에서 미국 `$2.99`, 대한민국 `₩4,400`으로 가격 변경이 반영된 것을 확인했다. 2026-10월의 빌드와 심사 기록은 아래의 과거 이력이다.\n"
     },
     {
       "id": "b000004",
@@ -160,7 +160,7 @@
       "kind": "paragraph",
       "start_line": 27,
       "end_line": 27,
-      "raw": "패키지 파일명은 서명된 앱의 Info.plist에서 읽은 버전과 빌드 번호로 결정한다. 현재 수정본은 버전 `0.6.1`을 유지하고 호스트·확장의 빌드 번호를 `8`로 사용한다. 2026-10-09 15:34 KST에 빌드·로컬 검증·패키징을 완료하여 다음 산출물을 새로 생성하였다. 2026-10-09 당시 범위는 **Transporter에 추가하기 직전까지의 로컬 작업**이며 새 pkg의 온라인 검증과 전송은 수행하지 않았다.\n"
+      "raw": "패키지 파일명은 서명된 앱의 Info.plist에서 읽은 버전과 빌드 번호로 결정한다. 2026-10-09 당시 후보는 버전 `0.6.1`과 호스트·확장의 빌드 번호 `8`을 사용했다. 당시 15:34 KST에 빌드·로컬 검증·패키징을 완료하여 다음 산출물을 생성하였다. 이 시점의 범위는 **Transporter에 추가하기 직전까지의 로컬 작업**이며 해당 시점에는 온라인 검증과 전송을 수행하지 않았다.\n"
     },
     {
       "id": "b000020",
@@ -464,10 +464,10 @@
     },
     {
       "id": "b000059",
+      "kind": "list",
       "start_line": 74,
       "end_line": 81,
       "raw": "- 항목: 플랫폼; 생성 완료 값: macOS\n- 항목: 스토어 앱 이름; 생성 완료 값: Alright - New File in Finder\n- 항목: 기본 언어; 생성 완료 값: English (U.S.)\n- 항목: Bundle ID; 생성 완료 값: `com.iisacc.Alright`\n- 항목: 내부 SKU; 생성 완료 값: `alright-macos`\n- 항목: Apple ID; 생성 완료 값: `6820835356`\n- 항목: 서명 팀; 생성 완료 값: `5U49ST9XZH`\n- 항목: 앱 접근 설정; 생성 완료 값: Limited Access; 소유자의 기존 Admin 접근 유지\n",
-      "kind": "list",
       "items": [
         {
           "marker": "-",
@@ -819,10 +819,10 @@
     },
     {
       "id": "b000099",
+      "kind": "list",
       "start_line": 125,
       "end_line": 130,
       "raw": "- 검증 필드: `quarantine_sanitization.removed_count`; 결과: 2\n- 검증 필드: `quarantine_sanitization.inspected_count`; 결과: 30\n- 검증 필드: `quarantine_sanitization.verified_absent`; 결과: `true`\n- 검증 필드: `payload_quarantine_validation.payload_entries`; 결과: 61\n- 검증 필드: `payload_quarantine_validation.appledouble_count`; 결과: 30\n- 검증 필드: `payload_quarantine_validation.quarantine_absent`; 결과: `true`\n",
-      "kind": "list",
       "items": [
         {
           "marker": "-",
@@ -1406,6 +1406,78 @@
       "start_line": 209,
       "end_line": 209,
       "raw": "이번 실화면 확인 결과는 `resources/.recovery/build-history-20261030/verification/review-metadata-20261023/result.json`에 별도로 기록했다. 소스 코드와 앱 번들은 변경하지 않았다.\n"
+    },
+    {
+      "id": "b000176",
+      "kind": "blank",
+      "start_line": 210,
+      "end_line": 210,
+      "raw": "\n"
+    },
+    {
+      "id": "b000177",
+      "kind": "heading",
+      "start_line": 211,
+      "end_line": 211,
+      "raw": "## 2026-11-24 버전 0.6.2 배포\n",
+      "level": 2,
+      "title": "2026-11-24 버전 0.6.2 배포"
+    },
+    {
+      "id": "b000178",
+      "kind": "blank",
+      "start_line": 212,
+      "end_line": 212,
+      "raw": "\n"
+    },
+    {
+      "id": "b000179",
+      "kind": "paragraph",
+      "start_line": 213,
+      "end_line": 213,
+      "raw": "현재 소스와 기존 미커밋 변경을 보존하여 프로젝트 버전을 `0.6.2`, 빌드 번호를 `10`으로 올렸다. `CMakeLists.txt`의 `ALRIGHT_BUILD_NUMBER`를 호스트와 Finder Sync 확장의 Info.plist 템플릿에 함께 적용하며, `Alright.Bundle`은 두 번들의 제출 버전과 빌드 번호를 검사한다. 기존 프로비저닝 프로파일과 Apple Distribution·Mac Installer Distribution 신원으로 Release App Store 번들을 빌드하고 CTest 14개를 모두 통과했다. 앱을 실행하거나 실제 Finder·터미널 상호작용을 검증하지는 않았다.\n"
+    },
+    {
+      "id": "b000180",
+      "kind": "blank",
+      "start_line": 214,
+      "end_line": 214,
+      "raw": "\n"
+    },
+    {
+      "id": "b000181",
+      "kind": "paragraph",
+      "start_line": 215,
+      "end_line": 215,
+      "raw": "로컬 서명·패키지 검증을 통과한 `build/appstore/Alright-0.6.2-10-macOS-AppStore.pkg`의 SHA-256은 `7b9da1b34ac2f725aedeaae68c70484bf5799f30a6740e1ddd9371cbde465a22`이다. Transporter는 2026-11-24 13:16 KST에 해당 버전·빌드의 Deliver 완료와 이후 서버 처리 완료를 표시했다. App Store Connect의 빌드 업로드에서도 `0.6.2 (10)`이 완료로 표시되었다. 별도의 Transporter Verify는 실행하지 않았다. 운영체제의 CryptoKit을 통한 SHA-256 사용을 확인하고, 앱이 질문에 열거된 별도 암호화 알고리즘을 구현하지 않는 것으로 수출 규정 질문에 답변했다.\n"
+    },
+    {
+      "id": "b000182",
+      "kind": "blank",
+      "start_line": 216,
+      "end_line": 216,
+      "raw": "\n"
+    },
+    {
+      "id": "b000183",
+      "kind": "paragraph",
+      "start_line": 217,
+      "end_line": 217,
+      "raw": "App Store Connect의 영어 설명과 심사 안내를 현재 Finder·백그라운드·터미널 경로에 맞추고 `resources/Appstore/metadata-en-US.json`에도 기록했다. 제출 초안에 `0.6.2 (10)`을 연결하여 2026-11-24 13:18 KST에 심사를 제출했다. [제출 상세](https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/39302160-1782-4c97-8a4b-00205a6a0f67)에서 제출과 항목 모두 **심사 대기 중**이다. 기존의 심사 승인 후 자동 출시 설정을 유지한다. 심사 승인과 공개 출시는 아직 확인되지 않았다.\n"
+    },
+    {
+      "id": "b000184",
+      "kind": "blank",
+      "start_line": 218,
+      "end_line": 218,
+      "raw": "\n"
+    },
+    {
+      "id": "b000185",
+      "kind": "paragraph",
+      "start_line": 219,
+      "end_line": 219,
+      "raw": "App Store Connect의 미국 기준 가격을 `$0.99`에서 `$2.99`로 즉시 변경했다. Apple의 지역별 계산에 따른 대한민국 현재 가격은 `₩4,400`이다. ASC에서 새 현재 가격을 확인한 직후 공개 미국 iTunes 조회에는 이전 가격이 남아 있었으나, 이후 재조회에서 미국 `$2.99`와 대한민국 `₩4,400`을 확인했다. 이 조회에서 공개 버전은 여전히 `0.6.1`이었다. 공개 스토어의 가격 전파와 새 버전의 심사 결과는 ASC 설정·제출과 구분한다.\n"
     }
   ],
   "outline": [
@@ -1528,6 +1600,14 @@
       "title": "2026-10-23 재제출 상태 확인",
       "anchor": "2026-10-23-재제출-상태-확인",
       "start_line": 203
+    },
+    {
+      "block_id": "b000177",
+      "parent_id": "b000001",
+      "level": 2,
+      "title": "2026-11-24 버전 0.6.2 배포",
+      "anchor": "2026-11-24-버전-062-배포",
+      "start_line": 211
     }
   ],
   "indexes": {
@@ -1762,6 +1842,13 @@
     ],
     "links": [
       {
+        "block_id": "b000003",
+        "label": "App Review에서 심사 대기 중",
+        "target": "https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/39302160-1782-4c97-8a4b-00205a6a0f67",
+        "kind": "external",
+        "line": 3
+      },
+      {
         "block_id": "b000015",
         "label": "프로파일 포함 빌드와 검증 절차",
         "target": "TestFlightProfiles.md",
@@ -1956,6 +2043,13 @@
         "target": "https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/5ccee0ab-5fc0-4750-8246-2d56908d8be6",
         "kind": "external",
         "line": 205
+      },
+      {
+        "block_id": "b000183",
+        "label": "제출 상세",
+        "target": "https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/39302160-1782-4c97-8a4b-00205a6a0f67",
+        "kind": "external",
+        "line": 217
       }
     ],
     "tables": []

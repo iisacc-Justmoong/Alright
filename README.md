@@ -4,13 +4,13 @@
 
 Brand slogan draft: **Alright. Right where you click.**
 
-It is currently a macOS-only app whose workflow ends with **right-click an empty space in Finder → Alright → create a file → enter its name in Finder**. The direct distribution build starts Finder filename editing automatically. The App Store build selects the created file in Finder; press Return to edit its name. It supports 16 formats: TXT, Markdown, RTF, PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, JSON, CSV, HTML, SVG, Photoshop PSD, and Illustrator AI. It uses Swift 6, AppKit, and Finder Sync, and requires neither Qt nor an external runtime. The app icon uses the Illustrator artwork in `resources/AppIcon/`; screen and menu icons use SF Symbols.
+It is currently a macOS-only utility whose workflow starts with **right-click an empty space in Finder → Alright**. It creates documents or opens a terminal window or tab in that folder. A user-session background service handles Finder requests independently of the settings app. It supports 16 document formats: TXT, Markdown, RTF, PDF, DOCX, XLSX, PPTX, ODT, ODS, ODP, JSON, CSV, HTML, SVG, Photoshop PSD, and Illustrator AI. The settings window uses SwiftUI; the Finder adapter and background service use Swift and macOS frameworks. Qt is not required.
 
 <a id="빌드와-실행"></a>
 
 ## Build and run
 
-To provide macOS, Swift   6, Xcode, CMake   3.24 or higher, Ninja, Python   3, and a valid macOS code signing certificate are required. Python Standard libraries are used only to package and test Office documents during build. The deployed app creates files without Python ·Office· LibreOffice installation. Run from the project directory.
+The build requires macOS, C++23, Swift 6, Xcode, CMake 3.31 or later, Ninja, Python 3, the installed iiSDKCore and iiFileProvider Swift packages, and a valid signing certificate. Python is used for build and test tooling; it is not required by the deployed app.
 
 ```sh
 cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DALRIGHT_APP_STORE=OFF
@@ -28,20 +28,22 @@ The host bundle declares `CFBundleIcons → CFBundlePrimaryIcon → CFBundleSymb
 
 The default signing configuration is the `Developer ID Application: MUYEONG YUN (5U49ST9XZH)` held locally. In other development environments, CMake's `ALRIGHT_SIGNING_IDENTITY` and `ALRIGHT_TEAM_ID` are specified together. Since apps and extensions from the same team share a container, ad-hoc signing is not used as a replacement. Set `ALRIGHT_APP_STORE=ON` for the sandboxed App Store workflow and use an Apple Distribution app signing identity. The signed installer package uses a separate Mac Installer Distribution identity. Build and package instructions are in [App Store distribution](docs/AppStoreDistribution.md).
 
-1. Enable the Alright extension in `Finder Extension Settings…`. Registration and activation have been completed on the current development computer.
-2. Select a folder to use as `Add Folder…` and grant read/write permissions. The selected folder and subfolders are the targets.
-3. In a direct distribution build, set the macOS accessibility permission required for automatic Finder name editing in `Enable Filename Editing…`. The App Store build does not request this permission.
-4. Open the folder in Finder and **right-click empty space → Alright → select desired document type**.
-5. The direct distribution build starts filename editing in Finder. In the App Store build, the created file is selected in Finder; press Return to edit its name. If the name already exists, ` 2` and ` 3` are appended. TXT is 0 bytes and PSD ·AI is created with the pixel size of the right-clicked screen. The editor is not automatically opened. Initial content by format is specified in [document creation](docs/DocumentCreation.md).
+1. Enable Alright in macOS System Settings under Login Items & Extensions → Finder Extensions, and allow its background service if the system requests approval.
+2. Open Alright once to register the on-demand service. Choose a compatible **Terminal** app if desired; **Launch at login** controls whether the service starts immediately at login.
+3. Open any filesystem folder in Finder and **right-click empty space → Alright → select the desired document type or terminal window/tab**. The on-demand service handles requests even after the settings app quits and even when Launch at login is off.
+4. If the sandboxed App Store build needs access, allow the target folder or one of its parent folders in the system picker. Saved grants are reused. Filesystem, privacy and read-only restrictions still apply.
+5. The direct build starts Finder filename editing if its accessibility permission is available. Otherwise, and in the App Store build, the created file is selected; press Return to rename it. Existing names are preserved by adding ` 2`, ` 3`, and so on. See [document creation](docs/DocumentCreation.md) for format details.
 
-`Remove` removes folder registration and access permissions saved by the app. User files are not deleted. Closing the window or `⌘W` closes only the window, while `⌘Q` exits the app. Even if the app is terminated, it is re-executed by the New Text request of the active Finder extension.
+The service is a separate per-user LaunchAgent, not the settings application. macOS can revoke background-service authorization; if it does, Finder reports that the service is unavailable. The app executable accepts `status`, `register-worker`, `unregister-worker`, `enable-login`, and `disable-login` commands without opening a window. `terminal-window <absolute-path>` and `terminal-tab <absolute-path>` dispatch the corresponding action to the worker. See [background operation](docs/BackgroundOperation.md) and [terminal integration](docs/TerminalIntegration.md).
 
-The only app bundle is `build/bin/Alright.app` and the Finder extension is the internal `Contents/PlugIns/AlrightFinderSync.appex`. Direct distribution uses Developer ID signing and hardened runtime; the Finder extension maintains App Sandbox, while the host uses accessibility permissions for automatic Finder name editing. App Store distribution enables App Sandbox for both bundles and uses Finder selection with manual Return instead of Accessibility APIs. Its signed `.pkg` is created directly from the canonical app and saved in `build/appstore/`. Full disk access and Apple Events automation permissions are not required. Local direct builds omit timestamps and notarization. App Store upload and review are separate from local build, test, and package signature verification. Current behavior and constraints are specified in [document creation](docs/DocumentCreation.md) and [App Store distribution](docs/AppStoreDistribution.md).
+The only app bundle is `build/bin/Alright.app`; it contains the Finder extension, a plain background executable, LaunchAgent definitions and the signed native SDK libraries. The direct build uses Developer ID signing and hardened runtime. The App Store configuration sandboxes the app, extension and background executable and uses manual Finder renaming. Its signed `.pkg` is created directly from the canonical app in `build/appstore/`. Local direct builds omit timestamps and notarization; building or testing does not constitute App Store approval or actual Finder validation.
 
 - Document: [Product and Technology Blueprint](docs/BLUEPRINT.md); Content: User, feature scope, right-click structure, native architecture, SDK utilization, monetization
 - Document: [Execution and Verification Plan](docs/DELIVERY.md); Content: Technical proof, implementation order, acceptance criteria, failure handling, release gate
 - Document: [Finder New Text Implementation](docs/FinderNewText.md); Content: Permission and extension structure, testing, actual Finder execution evidence
 - Document: [Various Document Creation](docs/DocumentCreation.md); Content: Alright submenu, 16 format, screen size, Finder name edit
+- Document: [Background operation](docs/BackgroundOperation.md); Content: On-demand service, login startup and authorization
+- Document: [Terminal integration](docs/TerminalIntegration.md); Content: Application selection, Finder actions and macOS services
 - Document: [Create Office document](docs/OfficeDocuments.md); Content: DOCX · XLSX · PPTX · ODT · ODS · ODP ,  XML  original and packaging/verification
 - Document: [Hello World implementation](docs/HelloWorld.md); Content: Past verification record of initial host app implementation
 - Document: [Single app build](docs/SingleAppBuild.md); Content: Output path, rebuild/sign rules
@@ -51,11 +53,11 @@ The only app bundle is `build/bin/Alright.app` and the Finder extension is the i
 
 ## Core decision
 
-- The product is a macOS -specific Finder extension. It focuses on file creation, path copy, and destination copy/move.
-- First validate Finder Sync's suitability, exposure scope, and permission transfer. It does not guarantee behavior in all folders.
-- File creation, permission storage, AppKit   UI , and implement the Finder Sync extension as Swift   6 . No Qt dependencies are introduced.
+- The product is a macOS-specific Finder extension. It supports document creation and terminal access; path copy and destination copy/move remain future scopes.
+- Finder Sync monitors the system root and mounted volumes; menu display and filesystem access are separate. See [global Finder menu](docs/GlobalFinderMenu.md) for platform limits and verification status.
+- SwiftUI owns the native settings view; the existing iiSDK view model and macOS adapters implement the login setting, Finder integration and background worker without Qt.
 - Basic file operations work without accounts and servers. Paid features and pricing are business hypotheses to validate.
-- Create documents in the registered folder. 0.5.0 ends with Finder name editing. PSD · AI format is verified with Photoshop ·Illustrator. Path copy, file copy, and move are subsequent scopes.
+- Create documents in Finder folders permitted by macOS. Finder selects each result and starts filename editing when the applicable permission is available. Path copy, file copy, and move are subsequent scopes.
 
 Blueprint creation date: 2026-09-20. Swift transition date: 2026-09-25. Facts verified in technical documentation, product design hypotheses, and unverified items are distinguished in each document.
 
