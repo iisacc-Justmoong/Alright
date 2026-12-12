@@ -75,8 +75,8 @@ class BundleTests(unittest.TestCase):
         ):
             with self.subTest(bundle=name), (contents / 'Info.plist').open('rb') as stream:
                 info = plistlib.load(stream)
-                self.assertEqual(info['CFBundleShortVersionString'], '0.6.2')
-                self.assertEqual(info['CFBundleVersion'], '10')
+                self.assertEqual(info['CFBundleShortVersionString'], '0.6.3')
+                self.assertEqual(info['CFBundleVersion'], '11')
 
     def test_app_icon_master_and_representations(self):
         master = BUILD.parent / 'resources/AppIcon/Alright.png'
@@ -93,11 +93,16 @@ class BundleTests(unittest.TestCase):
                 with self.subTest(name=name):
                     width, height, channels, pixels = png_pixels(iconset / name)
                     self.assertEqual((width, height), (size * scale, size * scale))
-                    if channels == 4:
-                        self.assertEqual(set(pixels[3::4]), {255}, 'Resampling must retain the full opaque square.')
+                    self.assertEqual(channels, 4, 'The Finder icon needs an alpha channel.')
+                    # Test both the transparent padding and the curved corner, not
+                    # merely the presence of an alpha channel in an opaque PNG.
+                    def alpha(x, y):
+                        return pixels[(int(y * height) * width + int(x * width)) * channels + 3]
+                    for x, y in ((0.01, 0.01), (0.05, 0.5), (0.12, 0.12)):
+                        self.assertEqual(alpha(x, y), 0, (name, x, y))
+                    for x, y in ((0.5, 0.5), (0.5, 0.15), (0.15, 0.5)):
+                        self.assertGreater(alpha(x, y), 240, (name, x, y))
         self.assertEqual({path.name for path in iconset.iterdir()}, expected)
-        self.assertEqual((iconset / 'icon_512x512@2x.png').read_bytes(), master.read_bytes(),
-                         'The 1024px ICNS input must retain the Illustrator master without changes.')
         bundled = BUILD / 'bin/Alright.app/Contents/Resources/Alright.icns'
         generated = BUILD / 'generated/Alright.icns'
         self.assertEqual(hashlib.sha256(bundled.read_bytes()).digest(),
@@ -134,6 +139,11 @@ class BundleTests(unittest.TestCase):
             offset += length
         self.assertEqual(offset, len(icon))
         self.assertTrue({b'ic07', b'ic08', b'ic09', b'ic10'}.issubset(representations))
+        legal = app / 'Contents/Resources/Legal'
+        for name in ('LICENSE', 'LICENSING.md', 'MODEL_LICENSES.md', 'THIRD_PARTY_NOTICES.md',
+                     'LICENSES/iiSDKCore.txt', 'LICENSES/iiFileProvider.txt'):
+            with self.subTest(legal_notice=name):
+                self.assertEqual((legal / name).read_bytes(), (BUILD.parent / name).read_bytes())
         executable = app / 'Contents/MacOS' / info['CFBundleExecutable']
         self.assertTrue(executable.is_file())
         dependencies = subprocess.check_output(['/usr/bin/otool', '-L', str(executable)], text=True)

@@ -10,8 +10,8 @@
   },
   "source": {
     "path": "README.md",
-    "sha256": "4341b457b5cd067f65e1b208e192512ed3c6e8fff494fafba756ac262a6a4409",
-    "bytes": 8318,
+    "sha256": "dcf741cd53985255c7528d706f593b046f610b868e9cc9d563b2b1453f0235b3",
+    "bytes": 8301,
     "line_count": 71,
     "encoding": "utf-8",
     "language": "ko"
@@ -125,14 +125,14 @@
       "raw": "\n"
     },
     {
-      "id": "b000015",
       "kind": "fenced_code",
       "start_line": 15,
       "end_line": 21,
-      "raw": "```sh\ncmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DALRIGHT_APP_STORE=OFF\ncmake --build build\nctest --test-dir build --output-on-failure\ncmake --build build --target AlrightRegisterExtension\nopen build/bin/Alright.app\n```\n",
+      "raw": "```sh\niisdk-builder build --manifest iiSDKBuilder.json --platform host\ncmake --build build\nctest --test-dir build --output-on-failure\ncmake --build build --target AlrightRegisterExtension\nopen build/bin/Alright.app\n```\n",
       "language": "sh",
-      "code": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DALRIGHT_APP_STORE=OFF\ncmake --build build\nctest --test-dir build --output-on-failure\ncmake --build build --target AlrightRegisterExtension\nopen build/bin/Alright.app\n",
-      "closed": true
+      "code": "iisdk-builder build --manifest iiSDKBuilder.json --platform host\ncmake --build build\nctest --test-dir build --output-on-failure\ncmake --build build --target AlrightRegisterExtension\nopen build/bin/Alright.app\n",
+      "closed": true,
+      "id": "b000015"
     },
     {
       "id": "b000016",
@@ -156,11 +156,11 @@
       "raw": "\n"
     },
     {
-      "id": "b000019",
       "kind": "paragraph",
       "start_line": 25,
       "end_line": 25,
-      "raw": "The editable app icon is `resources/AppIcon/Alright.ai`, with a vector SVG copy and a 1024 × 1024 PNG master alongside it. The PNG fills the complete square with opaque artwork, without an outer border or transparent padding. `AlrightIconGenerator` resamples this master into the ten standard iconset representations, and `iconutil` packages them into the app's `Alright.icns`. Re-exporting the PNG from Illustrator and rebuilding updates the bundled icon before signing. `Alright.Bundle` validates the master's dimensions and opacity, every generated representation, and the generated-to-bundled ICNS identity.\n"
+      "raw": "The editable app icon is `resources/AppIcon/Alright.ai`, with a vector SVG copy and a 1024 × 1024 PNG master alongside it. The source PNG fills its square with opaque artwork. `AlrightIconGenerator` places that artwork inside a transparent, rounded icon in each of the ten standard iconset representations, and `iconutil` packages them into the app's `Alright.icns`. Re-exporting the PNG from Illustrator and rebuilding updates the bundled icon before signing. `Alright.Bundle` validates the master's dimensions, the transparent padding and corners of each generated representation, and the generated-to-bundled ICNS identity.\n",
+      "id": "b000019"
     },
     {
       "id": "b000020",
@@ -526,13 +526,27 @@
         "text": "The build requires macOS, C++23, Swift 6, Xcode, CMake 3.31 or later, Ninja, Python 3, the installed iiSDKCore and iiFileProvider Swift packages, and a valid signing certificate. Python is used for build and test tooling; it is not required by the deployed app.",
         "basis": "lexical_match",
         "context": "paragraph"
+      },
+      {
+        "block_id": "b000025",
+        "line": 34,
+        "text": "4. If the sandboxed App Store build needs access, allow the target folder or one of its parent folders in the system picker. Saved grants are reused. Filesystem, privacy and read-only restrictions still apply.",
+        "basis": "lexical_match",
+        "context": "list"
+      },
+      {
+        "block_id": "b000029",
+        "line": 39,
+        "text": "The only app bundle is `build/bin/Alright.app`; it contains the Finder extension, a plain background executable, LaunchAgent definitions and the signed native SDK libraries. The direct build uses Developer ID signing and hardened runtime. The App Store configuration sandboxes the app, extension and background executable and uses manual Finder renaming. Its signed `.pkg` is created directly from the canonical app in `build/appstore/`. Local direct builds omit timestamps and notarization; building or testing does not constitute App Store approval or actual Finder validation.",
+        "basis": "lexical_match",
+        "context": "paragraph"
       }
     ],
     "commands": [
       {
         "block_id": "b000015",
         "language": "sh",
-        "code": "cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DALRIGHT_APP_STORE=OFF\ncmake --build build\nctest --test-dir build --output-on-failure\ncmake --build build --target AlrightRegisterExtension\nopen build/bin/Alright.app\n"
+        "code": "iisdk-builder build --manifest iiSDKBuilder.json --platform host\ncmake --build build\nctest --test-dir build --output-on-failure\ncmake --build build --target AlrightRegisterExtension\nopen build/bin/Alright.app\n"
       }
     ],
     "links": [
@@ -666,7 +680,7 @@
     "tables": []
   },
   "provenance": {
-    "generator": "workspace-docs",
+    "generator": "codex-document-projection",
     "version": "1.0.0",
     "profile": "lossless-blocks-v1",
     "derived": true

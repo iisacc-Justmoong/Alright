@@ -1,0 +1,23 @@
+{
+  "schema": 1,
+  "mode": "application",
+  "app": {
+    "name": "Alright",
+    "source": ".",
+    "targets": ["Alright"],
+    "cache": {
+      "IISDKBUILDER_PACKAGE": "OFF",
+      "ALRIGHT_APP_STORE": "ON",
+      "ALRIGHT_SIGNING_IDENTITY": "Apple Distribution: MUYEONG YUN (5U49ST9XZH)",
+      "ALRIGHT_HOST_PROVISION_PROFILE": "resources/.state/signing/Alright-Mac-AppStore.provisionprofile",
+      "ALRIGHT_EXTENSION_PROVISION_PROFILE": "resources/.state/signing/Alright-FinderSync-Mac-AppStore.provisionprofile"
+    }
+  },
+  "sdkRoot": "../../../SDK",
+  "buildRoot": "build/iiSDKBuilder",
+  "projectBuildDirectory": true,
+  "configuration": "Release",
+  "jobs": 2,
+  "parallelKits": 1,
+  "timeoutSeconds": 1800
+}

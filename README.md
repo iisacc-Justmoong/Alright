@@ -13,7 +13,7 @@ It is currently a macOS-only utility whose workflow starts with **right-click an
 The build requires macOS, C++23, Swift 6, Xcode, CMake 3.31 or later, Ninja, Python 3, the installed iiSDKCore and iiFileProvider Swift packages, and a valid signing certificate. Python is used for build and test tooling; it is not required by the deployed app.
 
 ```sh
-cmake -S . -B build -G Ninja -DCMAKE_BUILD_TYPE=Debug -DBUILD_TESTING=ON -DALRIGHT_APP_STORE=OFF
+iisdk-builder build --manifest iiSDKBuilder.json --platform host
 cmake --build build
 ctest --test-dir build --output-on-failure
 cmake --build build --target AlrightRegisterExtension
@@ -22,7 +22,7 @@ open build/bin/Alright.app
 
 When switching to an existing Unix Makefiles build tree, run one time   `cmake --fresh -S . -B build -G Ninja` initially. Swift Intermediate files for module, debug symbols, and icon creation are also placed in `build/`.
 
-The editable app icon is `resources/AppIcon/Alright.ai`, with a vector SVG copy and a 1024 × 1024 PNG master alongside it. The PNG fills the complete square with opaque artwork, without an outer border or transparent padding. `AlrightIconGenerator` resamples this master into the ten standard iconset representations, and `iconutil` packages them into the app's `Alright.icns`. Re-exporting the PNG from Illustrator and rebuilding updates the bundled icon before signing. `Alright.Bundle` validates the master's dimensions and opacity, every generated representation, and the generated-to-bundled ICNS identity.
+The editable app icon is `resources/AppIcon/Alright.ai`, with a vector SVG copy and a 1024 × 1024 PNG master alongside it. The source PNG fills its square with opaque artwork. `AlrightIconGenerator` places that artwork inside a transparent, rounded icon in each of the ten standard iconset representations, and `iconutil` packages them into the app's `Alright.icns`. Re-exporting the PNG from Illustrator and rebuilding updates the bundled icon before signing. `Alright.Bundle` validates the master's dimensions, the transparent padding and corners of each generated representation, and the generated-to-bundled ICNS identity.
 
 The host bundle declares `CFBundleIcons → CFBundlePrimaryIcon → CFBundleSymbolName = folder` for Finder's sidebar. Registered folders such as Workspace display the native folder SF Symbol. `Alright.Bundle` checks this declaration together with the application's ICNS artwork so rebuilding cannot replace folder symbols with the Alright app icon.
 

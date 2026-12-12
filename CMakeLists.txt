@@ -1,8 +1,8 @@
 cmake_minimum_required(VERSION 3.31)
 include(cmake/single-app/Defaults.cmake)
 set(CMAKE_OSX_DEPLOYMENT_TARGET "14.0" CACHE STRING "Minimum macOS version")
-project(Alright VERSION 0.6.2 LANGUAGES CXX OBJCXX Swift)
-set(ALRIGHT_BUILD_NUMBER 10)
+project(Alright VERSION 0.6.3 LANGUAGES CXX OBJCXX Swift)
+set(ALRIGHT_BUILD_NUMBER 11)
 
 if(NOT CMAKE_SYSTEM_NAME STREQUAL "Darwin")
     message(FATAL_ERROR "Alright currently requires macOS and AppKit.")
@@ -155,7 +155,13 @@ add_custom_command(OUTPUT ${ALRIGHT_OFFICE_OUTPUTS}
     DEPENDS ${ALRIGHT_OFFICE_SOURCES} tools/BuildOfficeTemplates.py VERBATIM)
 add_custom_target(AlrightBundle ALL
     COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_DIR:Alright>/Contents/Resources"
+    COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_DIR:Alright>/Contents/Resources/Legal"
     COMMAND "${CMAKE_COMMAND}" -E make_directory "$<TARGET_BUNDLE_DIR:Alright>/Contents/Library/LaunchAgents"
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_SOURCE_DIR}/LICENSE"
+        "${CMAKE_SOURCE_DIR}/LICENSING.md" "${CMAKE_SOURCE_DIR}/MODEL_LICENSES.md"
+        "${CMAKE_SOURCE_DIR}/THIRD_PARTY_NOTICES.md" "$<TARGET_BUNDLE_DIR:Alright>/Contents/Resources/Legal"
+    COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_SOURCE_DIR}/LICENSES"
+        "$<TARGET_BUNDLE_DIR:Alright>/Contents/Resources/Legal/LICENSES"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${ALRIGHT_ICON}" "$<TARGET_BUNDLE_DIR:Alright>/Contents/Resources/Alright.icns"
     COMMAND "${CMAKE_COMMAND}" -E copy_if_different "${CMAKE_BINARY_DIR}/generated/com.iisacc.Alright.worker.plist" "${CMAKE_BINARY_DIR}/generated/com.iisacc.Alright.login.plist" "$<TARGET_BUNDLE_DIR:Alright>/Contents/Library/LaunchAgents"
     COMMAND "${CMAKE_COMMAND}" -E copy_directory "${CMAKE_SOURCE_DIR}/resources/DocumentTemplates" "$<TARGET_BUNDLE_DIR:Alright>/Contents/Resources/DocumentTemplates"

@@ -1,6 +1,52 @@
 # Mac App Store 패키지
 
-> 최종 상태 확인(2026-11-24, Asia/Seoul): 스토어 공개 버전은 `0.6.1 (9)`이며, `0.6.2 (10)`은 업로드와 Apple 서버 처리를 마치고 [App Review에서 심사 대기 중](https://appstoreconnect.apple.com/apps/6820835356/distribution/reviewsubmissions/details/39302160-1782-4c97-8a4b-00205a6a0f67)이다. 공개 스토어 조회에서 미국 `$2.99`, 대한민국 `₩4,400`으로 가격 변경이 반영된 것을 확인했다. 2026-10월의 빌드와 심사 기록은 아래의 과거 이력이다.
+## macOS 앱 아이콘 계약
+
+Finder에 쓰는 ICNS는 원본 정사각형 그림을 유지하면서 각 해상도에서 바깥
+여백과 둥근 모서리를 투명하게 만든다. 앱 그림은 중앙 80% 영역에 들어가고
+모서리 반경은 그림 너비의 22.5%이다. 원본 Illustrator·PNG는 수정하지 않으며,
+스토어 제출 번들과 테스트가 같은 생성 ICNS를 사용한다.
+
+> 최종 상태 확인(2026-11-29, Asia/Seoul): 공개 버전은 `0.6.2 (10)`이다. 아이콘을 수정한 `0.6.3 (11)`은 온라인 검증과 업로드 및 Apple 서버 처리를 완료하고 [심사 초안](https://appstoreconnect.apple.com/apps/6820835356/distribution/macos/version/inflight)에 연결되어 `Ready for Review` 상태이다. 심사 제출과 공개 출시는 아직 수행하지 않았다. 기존 스토어는 Apple 표준 EULA를 표시하지만 새 패키지에는 iisacc EULA가 들어 있으므로 약관 적용 범위를 결정해야 한다. 아래의 예전 빌드·심사 기록은 해당 시점의 이력이다.
+
+## 2026-11-29 아이콘 수정 후보
+
+`build/appstore/Alright-0.6.3-11-macOS-AppStore.pkg`의 SHA-256은
+`5ede047b4b87868faba6eceb2e55ec2b0c4421601c7a4751becb5a4cae27b2b1`이다.
+iiSDKBuilder 빌드, CTest 14개, 앱·확장 서명 및 Installer 서명과 타임스탬프,
+패키지 payload의 quarantine 검사를 통과했다. 패키지에는 iisacc EULA와
+iiSDKCore·iiFileProvider 구성 요소의 라이선스 사본이 들어 있다.
+
+Transporter 화면에서 15:09 온라인 Verify 성공, 15:11 Deliver 성공을
+확인했으며 App Store Connect의 Build Uploads에서 서버 처리 `Complete`를
+확인했다. 운영체제 CryptoKit 외의 암호화 구현이 없는 소스와 링크를 확인한
+뒤 암호화 질문에 해당 없음으로 답했고 빌드는 `Ready to Submit`이 되었다.
+0.6.3 버전 초안에 빌드 11을 연결하고 `Add for Review`를 수행했으나 최종
+`Submit for Review`는 수행하지 않았다. 공개 설정은 기존의 승인 후 자동 출시를
+유지한다. 원본 Transporter 로그는 확보하지 않았고, 온라인 결과는 화면 관측이다.
+
+App Store Connect의 앱 정보는 Apple 표준 EULA를 표시한다. Product의 배포
+지침은 신규 릴리스의 iisacc EULA와 스토어·패키지의 고지 일치를 요구한다.
+스토어의 EULA 변경은 버전이 아닌 앱과 지역에 연결되므로 기존 배포본의 권리를
+보존할 수 있는 적용 범위에 대한 결정을 받기 전까지 최종 제출을 보류한다.
+
+## 2026-11-29 직접 설치본 아이콘 확인
+
+이 Mac의 기존 설치본은 App Store 패키지가 아니라 Developer ID로 서명된 직접
+설치본이었다. 같은 직접 설치 구성으로 `0.6.3 (11)`을 빌드하고 CTest 14개를
+통과한 뒤 `/Applications/Alright.app`을 교체했다. Finder 확장도 0.6.3으로
+재등록했으며, 백그라운드 서비스가 새 설치본의 실행 파일로 재시작한 것을
+확인했다. 설정과 사용자 데이터는 건드리지 않았다.
+
+설치된 ICNS의 SHA-256은 생성 파일과 같은
+`8352c4c9d6a235996a74ef53781c5811ef3fc414697bf6e438c7bdf5c40c1cbb`이다.
+Finder의 응용 프로그램 목록과 Quick Look에서 실제 설치 경로와 둥근 모서리를
+확인했다. 최종 직접 설치본은 동일한 Developer ID로 서명하고 Apple 공증을
+받아 티켓을 첨부했으며, `spctl`의 `Notarized Developer ID` 검사를 통과했다.
+앱, Finder 확장, 백그라운드 서비스의 권한은 공증 전 설치본과 동일하다.
+교체 전 설치본은 공증되지 않아 Gatekeeper 검사에서 거부되었다. 이전 앱은
+`resources/.state/icon-install/backups/`의 압축본에 보존했다. 이 로컬 설치는
+위 App Store 심사 초안의 제출·출시와 별개다.
 
 Alright의 App Store 배포 후보는 기존 canonical 앱 `build/bin/Alright.app`에서 직접 만든다. Finder Sync 확장도 같은 앱의 `Contents/PlugIns/AlrightFinderSync.appex`에 포함한다. 앱을 `dist/`, 다른 빌드 경로 또는 패키지 검증용 디렉터리에 복사하지 않는다. 새 패키지와 검증 manifest는 `build/appstore/`에만 생성한다. 기존 `dist/` 파일은 과거 업로드 이력으로 보존한다.
 
